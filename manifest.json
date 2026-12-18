@@ -1,6 +1,6 @@
 {
 	"id": "qa-learner",
-	"name": "Q&A Learner",
+	"name": "QA Learner",
 	"version": "1.0.0",
 	"minAppVersion": "1.5.7",
 	"description": "Spaced repetition flashcards plugin for Obsidian.",
