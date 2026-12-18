@@ -66,7 +66,7 @@ export default class QAndALearnerPlugin extends Plugin {
     // Неоновое свечение иконки (fallback — акцентный цвет темы)
     const ribbonNeonColor = this.settings.learningUi?.ribbonNeonColor ?? 'var(--interactive-accent)';
     ribbonEl.addClass('qa-ribbon-neon');
-    ribbonEl.style.setProperty('--qa-ribbon-neon-color', ribbonNeonColor);
+    ribbonEl.setCssProps({ '--qa-ribbon-neon-color': ribbonNeonColor });
 
     // Команда "Open Q&A Settings"
     this.addCommand({

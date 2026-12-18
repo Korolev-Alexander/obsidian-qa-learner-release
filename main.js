@@ -1877,11 +1877,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     const scopeLabel = activeCollection ? activeCollection.name : null;
     const toggle = container.createDiv({ cls: "qa-scope-toggle" });
     const neonColor = this.getScopeToggleNeonColor();
-    if (neonColor) {
-      toggle.style.setProperty("--qa-scope-neon-color", neonColor);
-    } else {
-      toggle.style.removeProperty("--qa-scope-neon-color");
-    }
+    toggle.setCssProps({ "--qa-scope-neon-color": neonColor });
     const options = [
       { id: "current", label: t("stats.scope.current"), disabled: !activeCollection },
       { id: "all", label: t("stats.scope.all"), disabled: false }
@@ -1904,9 +1900,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     if (this.statsScope === "current" && scopeLabel) {
       const caption = container.createDiv({ cls: "qa-scope-caption" });
       caption.setText(t("stats.scope.caption", { name: scopeLabel }));
-      if (neonColor) {
-        caption.style.setProperty("--qa-scope-neon-color", neonColor);
-      }
+      caption.setCssProps({ "--qa-scope-neon-color": neonColor });
     }
   }
   /**
@@ -1994,11 +1988,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
   renderGoalCard(goalCard, streakData) {
     goalCard.empty();
     const neonColor = this.getGoalNeonColor();
-    if (neonColor) {
-      goalCard.style.setProperty("--qa-goal-neon-color", neonColor);
-    } else {
-      goalCard.style.removeProperty("--qa-goal-neon-color");
-    }
+    goalCard.setCssProps({ "--qa-goal-neon-color": neonColor });
     goalCard.createDiv({ cls: "qa-goal-label", text: t("stats.goal.label") });
     const circleContainer = goalCard.createDiv({ cls: "qa-goal-circle-container" });
     const svg = circleContainer.createSvg("svg", {
@@ -2092,7 +2082,6 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     this.renderChart(chartContainer, this.currentChartDays);
     const chartNote = container.createDiv("qa-chart-note");
     chartNote.setText(t("stats.chartNote"));
-    chartNote.style.cssText = "font-size: 11px; color: var(--text-muted); margin-top: 4px; text-align: center;";
   }
   /**
    * Рендерит детальную статистику в стиле Reword
@@ -2104,7 +2093,6 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     container.createEl("h3", { text: t("stats.detailed") });
     const statsNote = container.createDiv("qa-stats-note");
     statsNote.setText(t("stats.detailedNote"));
-    statsNote.style.cssText = "font-size: 11px; color: var(--text-muted); margin-bottom: 12px;";
     const listContainer = container.createDiv({ cls: "qa-detail-list" });
     const statsItems = [
       { label: t("stats.item.total"), value: distributionTotal },
@@ -2135,7 +2123,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     legendItems.forEach((item) => {
       const entry = legend.createDiv({ cls: "qa-status-legend-item" });
       const colorDot = entry.createDiv({ cls: "qa-status-legend-color" });
-      colorDot.style.backgroundColor = STATUS_COLORS[item.key];
+      colorDot.setCssStyles({ backgroundColor: STATUS_COLORS[item.key] });
       entry.createSpan({ text: `${statusLabels[item.key]}: ${item.count}` });
     });
   }
@@ -2342,7 +2330,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
     const labelFontSize = availableWidth >= 500 ? 12 : 10;
     const isAllTime = days === 365;
     const maxBarWidth = isAllTime ? 48 : Infinity;
-    graphContainer.style.paddingTop = `${topPadding}px`;
+    graphContainer.setCssStyles({ paddingTop: `${topPadding}px` });
     data.forEach((item) => {
       const isMonthData = "label" in item;
       const dateStr = isMonthData ? item.label : item.date;
@@ -2352,7 +2340,7 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
       const total = newCards + reviewed + learned;
       const barWrapper = graphInner.createDiv({ cls: "qa-bar-wrapper" });
       if (isAllTime) {
-        barWrapper.style.maxWidth = `${maxBarWidth}px`;
+        barWrapper.setCssStyles({ maxWidth: `${maxBarWidth}px` });
       }
       const segments = [
         { value: learned, cls: "qa-bar-segment qa-bar-learned", type: "learned" },
@@ -2366,10 +2354,8 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
       segments.forEach((seg) => {
         if (seg.value > 0) {
           const h = Math.max(2, seg.value / maxTotal * maxHeight);
-          barStack.createDiv({
-            cls: seg.cls,
-            attr: { style: `height: ${h}px;` }
-          });
+          const segment = barStack.createDiv({ cls: seg.cls });
+          segment.setCssStyles({ height: `${h}px` });
           segmentPositions.push({ seg, bottomPx: bottomAccum + h / 2 });
           bottomAccum += h;
         }
@@ -2378,10 +2364,10 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
         segmentPositions.forEach(({ seg, bottomPx }) => {
           const sideLabel = barStack.createDiv({ cls: "qa-bar-side-label" });
           sideLabel.textContent = this.formatNumber(seg.value);
-          sideLabel.style.top = `${maxHeight - bottomPx}px`;
-          sideLabel.style.fontSize = `${labelFontSize}px`;
-          sideLabel.style.left = "100%";
-          sideLabel.style.marginLeft = "6px";
+          sideLabel.setCssStyles({
+            top: `${maxHeight - bottomPx}px`,
+            fontSize: `${labelFontSize}px`
+          });
         });
       } else {
         const visibleSegments = segments.filter((seg) => seg.value > 0);
@@ -2389,8 +2375,10 @@ var GlobalStatisticsModal = class extends import_obsidian2.Modal {
         visibleSegments.forEach((seg, index) => {
           const topLabel = barStack.createDiv({ cls: "qa-bar-top-label" });
           topLabel.textContent = this.formatNumber(seg.value);
-          topLabel.style.top = `${columnTopOffset - (topGap + index * 14)}px`;
-          topLabel.style.fontSize = `${labelFontSize}px`;
+          topLabel.setCssStyles({
+            top: `${columnTopOffset - (topGap + index * 14)}px`,
+            fontSize: `${labelFontSize}px`
+          });
         });
       }
       const labelText = isMonthData ? item.label : this.formatDateLabel(dateStr, period);
@@ -2880,7 +2868,6 @@ var LearningView = class extends import_obsidian4.ItemView {
     this.hudTimerEl = hudLeftEl.createDiv({ cls: "qa-learning-hud-timer", text: "\u23F1 00:00" });
     this.hudProgressBarTrackEl = hudEl.createDiv("qa-learning-hud-progressbar");
     this.hudProgressBarFillEl = this.hudProgressBarTrackEl.createDiv("qa-learning-hud-progressbar-fill");
-    this.hudProgressBarFillEl.style.width = "0%";
     this.hudProgressPercentEl = hudEl.createDiv({ cls: "qa-learning-hud-progress-percent", text: "0%" });
     this.toggleAnswerBtn = hudEl.createEl("button", {
       cls: "qa-learning-toggle-answer-btn",
@@ -2931,9 +2918,13 @@ var LearningView = class extends import_obsidian4.ItemView {
     var _a;
     this.ratingBarEl.toggleClass("qa-rating-acrylic", ui.acrylicBackground);
     this.ratingBarEl.toggleClass("qa-rating-monochrome", ui.colorScheme === "monochrome");
-    this.ratingBarEl.style.setProperty("--qa-rating-bg-opacity", String(ui.panelOpacity / 100));
+    this.ratingBarEl.setCssProps({
+      "--qa-rating-bg-opacity": String(ui.panelOpacity / 100)
+    });
     const container = this.containerEl.children[1];
-    container.style.setProperty("--qa-timer-neon-color", (_a = ui.timerNeonColor) != null ? _a : DEFAULT_UI_SETTINGS.timerNeonColor);
+    container.setCssProps({
+      "--qa-timer-neon-color": (_a = ui.timerNeonColor) != null ? _a : DEFAULT_UI_SETTINGS.timerNeonColor
+    });
   }
   /**
    * Активно ли именно это окно обучения. Глобальные обработчики клавиш
@@ -3353,21 +3344,27 @@ var LearningView = class extends import_obsidian4.ItemView {
       const burstDelay = Math.random() * 0.8;
       const burstColors = [...PALETTE].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2));
       const burstEl = fireworksEl.createDiv("qa-firework-burst");
-      burstEl.style.setProperty("--bx", `${burstX}px`);
-      burstEl.style.setProperty("--by", `${burstY}px`);
+      burstEl.setCssProps({
+        "--bx": `${burstX}px`,
+        "--by": `${burstY}px`
+      });
       const STAR_COUNT = 16 + Math.floor(Math.random() * 15);
       for (let i = 0; i < STAR_COUNT; i++) {
         const star = burstEl.createDiv("qa-firework-star");
         const angle = Math.random() * Math.PI * 2;
         const distance = 60 + Math.random() * 140;
-        star.style.setProperty("--fx", `${Math.round(Math.cos(angle) * distance)}px`);
-        star.style.setProperty("--fy", `${Math.round(Math.sin(angle) * distance)}px`);
-        star.style.setProperty("--star-color", burstColors[i % burstColors.length]);
+        star.setCssProps({
+          "--fx": `${Math.round(Math.cos(angle) * distance)}px`,
+          "--fy": `${Math.round(Math.sin(angle) * distance)}px`,
+          "--star-color": burstColors[i % burstColors.length]
+        });
         star.classList.add(Math.random() < 0.5 ? "qa-firework-star--circle" : "qa-firework-star--spark");
         const delay = burstDelay + Math.random() * 0.2;
         const duration = 1.6 + Math.random() * 1.2;
-        star.style.animationDelay = `${delay.toFixed(2)}s`;
-        star.style.animationDuration = `${duration.toFixed(2)}s`;
+        star.setCssStyles({
+          animationDelay: `${delay.toFixed(2)}s`,
+          animationDuration: `${duration.toFixed(2)}s`
+        });
         maxEndTime = Math.max(maxEndTime, (delay + duration) * 1e3);
       }
     }
@@ -3388,7 +3385,7 @@ var LearningView = class extends import_obsidian4.ItemView {
    * Устанавливает заполнение неоновой полоски прогресса и проценты (0–100%).
    */
   setProgress(percent) {
-    this.hudProgressBarFillEl.style.width = `${percent}%`;
+    this.hudProgressBarFillEl.setCssStyles({ width: `${percent}%` });
     this.hudProgressPercentEl.setText(`${percent}%`);
   }
   /**
@@ -3583,7 +3580,7 @@ var PreviewView = class extends import_obsidian5.ItemView {
       this.currentIndex = 0;
     }
     const card = this.cards[this.currentIndex];
-    container.style.setProperty("--qa-preview-neon-color", this.getNeonColor());
+    container.setCssProps({ "--qa-preview-neon-color": this.getNeonColor() });
     const bodyEl = container.createDiv({ cls: "qa-preview-body" });
     const toolbarEl = bodyEl.createDiv({ cls: "qa-preview-toolbar" });
     const prevBtn = toolbarEl.createEl("button", {
@@ -3696,14 +3693,14 @@ var CardEditModal = class extends import_obsidian6.Modal {
         question = value;
       });
       textArea.inputEl.rows = 4;
-      textArea.inputEl.style.width = "100%";
+      textArea.inputEl.addClass("qa-card-edit-input");
     });
     let answerNotePath = this.card.answerNotePath;
     new import_obsidian6.Setting(contentEl).setName(t("cardEdit.answerNote")).setDesc(t("cardEdit.answerNoteDesc")).addText((text) => {
       text.setValue(this.card.answerNotePath).onChange((value) => {
         answerNotePath = value;
       });
-      text.inputEl.style.width = "100%";
+      text.inputEl.addClass("qa-card-edit-input");
     });
     const buttonsEl = contentEl.createDiv({ cls: "qa-modal-buttons" });
     const saveBtn = buttonsEl.createEl("button", {
@@ -3846,8 +3843,6 @@ var ImportModal = class extends import_obsidian8.Modal {
       cls: "qa-modal-input",
       attr: { type: "text", placeholder: t("import.notePlaceholder") }
     });
-    input.style.width = "100%";
-    input.style.marginBottom = "12px";
     const suggestionsEl = modal.contentEl.createDiv({ cls: "qa-import-suggestions" });
     const renderSuggestions = (query) => {
       suggestionsEl.empty();
@@ -3878,8 +3873,6 @@ var ImportModal = class extends import_obsidian8.Modal {
       cls: "qa-modal-input",
       attr: { type: "text", placeholder: t("import.folderPlaceholder") }
     });
-    input.style.width = "100%";
-    input.style.marginBottom = "12px";
     const suggestionsEl = modal.contentEl.createDiv({ cls: "qa-import-suggestions" });
     const folders = /* @__PURE__ */ new Map();
     for (const file of this.app.vault.getMarkdownFiles()) {
@@ -3923,7 +3916,6 @@ var ImportModal = class extends import_obsidian8.Modal {
     });
     const barEl = contentEl.createDiv({ cls: "qa-import-progress-bar" });
     this.progressFillEl = barEl.createDiv({ cls: "qa-import-progress-fill" });
-    this.progressFillEl.style.width = "0%";
     this.progressEl = barEl;
   }
   /**
@@ -3934,7 +3926,7 @@ var ImportModal = class extends import_obsidian8.Modal {
   updateProgress(done, total) {
     if (!this.progressFillEl || !this.progressLabelEl) return;
     const percent = total > 0 ? Math.round(done / total * 100) : 100;
-    this.progressFillEl.style.width = `${percent}%`;
+    this.progressFillEl.setCssStyles({ width: `${percent}%` });
     this.progressLabelEl.setText(`${done} / ${total}`);
   }
   /**
@@ -4360,7 +4352,7 @@ var CollectionView = class extends import_obsidian10.ItemView {
     this.refreshCollectionDisplay(container);
     const actionsContainer = container.createDiv({ cls: "qa-collection-actions" });
     const mainNeonColor = (_b = (_a = this.plugin.settings.learningUi) == null ? void 0 : _a.mainButtonsNeonColor) != null ? _b : "var(--interactive-accent)";
-    actionsContainer.style.setProperty("--qa-main-neon-color", mainNeonColor);
+    actionsContainer.setCssProps({ "--qa-main-neon-color": mainNeonColor });
     const statsBtn = actionsContainer.createEl("button", {
       text: t("collection.btnStats"),
       cls: "qa-action-btn qa-neon-btn"
@@ -4439,9 +4431,6 @@ var CollectionView = class extends import_obsidian10.ItemView {
       this.toggleCollectionsMenu(menuBtn);
     };
     const saveBtn = container.createEl("button", { text: t("collection.saveCollection"), cls: "mod-cta qa-save-btn qa-script-btn" });
-    saveBtn.style.marginBottom = "15px";
-    saveBtn.style.width = "100%";
-    saveBtn.style.padding = "10px";
     saveBtn.onclick = async () => {
       const col = this.plugin.dataManager.getActiveCollection();
       if (!col) return new import_obsidian10.Notice(t("collection.noActiveCollection"));
@@ -4452,26 +4441,23 @@ var CollectionView = class extends import_obsidian10.ItemView {
     const leftPane = splitView.createDiv({ cls: "qa-pane" });
     leftPane.createEl("h3", { text: t("collection.questionsList") });
     this.questionInputEl = leftPane.createEl("textarea", {
+      cls: "qa-question-input",
       attr: {
         id: "qa-question-input",
         placeholder: t("collection.questionPlaceholder"),
         rows: "4"
       }
     });
-    this.questionInputEl.style.width = "100%";
-    this.questionInputEl.style.marginBottom = "10px";
     const addQuestionBtn = leftPane.createEl("button", {
       text: t("collection.addQuestion"),
-      cls: "mod-cta qa-handwrite-btn qa-script-btn"
+      cls: "mod-cta qa-handwrite-btn qa-script-btn qa-add-question-btn"
     });
-    addQuestionBtn.style.marginBottom = "15px";
     addQuestionBtn.addEventListener("click", () => this.addQuestionFromInput());
     leftPane.createEl("h4", { text: t("collection.questions") });
     this.questionsListEl = leftPane.createDiv({
       attr: { id: "qa-questions-list" },
-      cls: "qa-list"
+      cls: "qa-list qa-questions-list"
     });
-    this.questionsListEl.style.minHeight = "300px";
     this.questionsListEl.addEventListener("dragover", (e) => {
       e.preventDefault();
       const afterElement = this.getDragAfterElement(this.questionsListEl, e.clientY);
@@ -4514,14 +4500,11 @@ var CollectionView = class extends import_obsidian10.ItemView {
       cls: "qa-buffer-drop-zone",
       text: t("collection.dropFilesHere")
     });
-    bufferDropZone.style.minHeight = "80px";
-    bufferDropZone.style.marginBottom = "15px";
     rightPane.createEl("h4", { text: t("collection.filesInBuffer") });
     this.bufferListEl = rightPane.createDiv({
       attr: { id: "qa-buffer-list" },
-      cls: "qa-list"
+      cls: "qa-list qa-buffer-list"
     });
-    this.bufferListEl.style.minHeight = "200px";
     const attachBtn = rightPane.createEl("button", {
       text: t("collection.attachInOrder"),
       cls: "qa-attach-btn"
@@ -4588,11 +4571,9 @@ var CollectionView = class extends import_obsidian10.ItemView {
         item.classList.add("dragging");
         e.dataTransfer.effectAllowed = "move";
         e.dataTransfer.setData("text/plain", card.id);
-        setTimeout(() => item.style.opacity = "0.4", 0);
       });
       item.addEventListener("dragend", () => {
         item.classList.remove("dragging");
-        item.style.opacity = "1";
       });
       const dragHandle = item.createSpan({ cls: "qa-drag-handle", text: "[\u2261]" });
       dragHandle.title = t("collection.dragToSort");
@@ -4602,11 +4583,9 @@ var CollectionView = class extends import_obsidian10.ItemView {
       if (hasAnswer) {
         answerInfo.textContent = (_a = card.answerNotePath.split("/").pop()) != null ? _a : "";
         answerInfo.title = t("collection.answerPrefix") + card.answerNotePath;
-        answerInfo.style.color = "var(--text-accent)";
       } else {
         answerInfo.textContent = "[...]";
         answerInfo.title = t("collection.awaitingAnswer");
-        answerInfo.style.color = "var(--text-muted)";
       }
       const editBtn = item.createEl("button", {
         cls: "qa-edit-btn"
@@ -5067,10 +5046,10 @@ var CollectionView = class extends import_obsidian10.ItemView {
     }
     const rect = anchor.getBoundingClientRect();
     const containerRect = this.containerEl.getBoundingClientRect();
-    menu.style.position = "absolute";
-    menu.style.top = `${rect.bottom - containerRect.top + 4}px`;
-    menu.style.left = `${rect.left - containerRect.left}px`;
-    menu.style.zIndex = "1000";
+    menu.setCssStyles({
+      top: `${rect.bottom - containerRect.top + 4}px`,
+      left: `${rect.left - containerRect.left}px`
+    });
     const closeOnOutsideClick = (e) => {
       if (!menu.contains(e.target) && e.target !== anchor) {
         menu.remove();
@@ -5095,8 +5074,6 @@ var CollectionView = class extends import_obsidian10.ItemView {
       cls: "qa-modal-input",
       attr: { type: "text", placeholder: t("collection.createModal.placeholder") }
     });
-    input.style.width = "100%";
-    input.style.marginBottom = "12px";
     const buttonsEl = modal.contentEl.createDiv({ cls: "qa-modal-buttons" });
     const cancelBtn = buttonsEl.createEl("button", {
       text: t("collection.cancel"),
@@ -5143,8 +5120,6 @@ var CollectionView = class extends import_obsidian10.ItemView {
       cls: "qa-modal-input",
       attr: { type: "text", value: collection.name }
     });
-    input.style.width = "100%";
-    input.style.marginBottom = "12px";
     const buttonsEl = modal.contentEl.createDiv({ cls: "qa-modal-buttons" });
     const cancelBtn = buttonsEl.createEl("button", { text: t("collection.cancel") });
     cancelBtn.onclick = () => modal.close();
@@ -5327,7 +5302,7 @@ var QAndALearnerSettingsTab = class extends import_obsidian12.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     const headerEl = containerEl.createDiv({ cls: "qa-settings-header" });
-    headerEl.createEl("h2", { text: t("settings.title") });
+    new import_obsidian12.Setting(headerEl).setName(t("settings.title")).setHeading();
     const helpIcon = headerEl.createDiv({
       cls: "qa-settings-help-icon",
       attr: { "aria-label": t("settings.help"), role: "button", tabindex: "0" }
@@ -5378,7 +5353,7 @@ var QAndALearnerSettingsTab = class extends import_obsidian12.PluginSettingTab {
         }
       });
     });
-    containerEl.createEl("h3", { text: t("settings.learningMode") });
+    new import_obsidian12.Setting(containerEl).setName(t("settings.learningMode")).setHeading();
     const ui = (_a = this.plugin.settings.learningUi) != null ? _a : {
       acrylicBackground: false,
       panelOpacity: 0,
@@ -5587,7 +5562,7 @@ var QAndALearnerSettingsTab = class extends import_obsidian12.PluginSettingTab {
         await this.plugin.saveSettings();
       });
     });
-    containerEl.createEl("h3", { text: t("settings.chartGlow") });
+    new import_obsidian12.Setting(containerEl).setName(t("settings.chartGlow")).setHeading();
     new import_obsidian12.Setting(containerEl).setName(t("settings.glowIntensity.name")).setDesc(t("settings.glowIntensity.desc")).addSlider((slider) => {
       var _a2;
       slider.setLimits(0, 100, 5).setValue((_a2 = ui.chartGlowIntensity) != null ? _a2 : 50).setDynamicTooltip().onChange(async (value) => {
@@ -5629,7 +5604,7 @@ var QAndALearnerSettingsTab = class extends import_obsidian12.PluginSettingTab {
         }
       });
     });
-    containerEl.createEl("h3", { text: t("settings.existingCollections") });
+    new import_obsidian12.Setting(containerEl).setName(t("settings.existingCollections")).setHeading();
     this.renderCollectionsList(containerEl);
     new import_obsidian12.Setting(containerEl).setName(t("settings.export.name")).setDesc(t("settings.export.desc")).addButton((button) => {
       button.setButtonText(t("settings.export.button")).onClick(() => {
@@ -5774,7 +5749,7 @@ var QAndALearnerSettingsTab = class extends import_obsidian12.PluginSettingTab {
   }
   onCollectionDelete(collectionId, collectionName, folderPath) {
     const modal = new import_obsidian12.Modal(this.app);
-    modal.contentEl.createEl("h2", { text: t("settings.deleteModal.title") });
+    new import_obsidian12.Setting(modal.contentEl).setName(t("settings.deleteModal.title")).setHeading();
     modal.contentEl.createEl("p", {
       text: t("settings.deleteModal.confirm", { name: collectionName })
     });
@@ -5843,7 +5818,7 @@ var QAndALearnerPlugin = class extends import_obsidian13.Plugin {
     });
     const ribbonNeonColor = (_c = (_b = this.settings.learningUi) == null ? void 0 : _b.ribbonNeonColor) != null ? _c : "var(--interactive-accent)";
     ribbonEl.addClass("qa-ribbon-neon");
-    ribbonEl.style.setProperty("--qa-ribbon-neon-color", ribbonNeonColor);
+    ribbonEl.setCssProps({ "--qa-ribbon-neon-color": ribbonNeonColor });
     this.addCommand({
       id: "open-qa-settings",
       name: t("main.cmd.openSettings"),

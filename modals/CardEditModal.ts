@@ -42,7 +42,7 @@ export class CardEditModal extends Modal {
             question = value;
           });
         textArea.inputEl.rows = 4;
-        textArea.inputEl.style.width = '100%';
+        textArea.inputEl.addClass('qa-card-edit-input');
       });
 
     // Путь к заметке-ответу
@@ -56,7 +56,7 @@ export class CardEditModal extends Modal {
           .onChange(value => {
             answerNotePath = value;
           });
-        text.inputEl.style.width = '100%';
+        text.inputEl.addClass('qa-card-edit-input');
       });
 
     // Кнопки действий

@@ -86,8 +86,6 @@ export class ImportModal extends Modal {
             cls: 'qa-modal-input',
             attr: { type: 'text', placeholder: t('import.notePlaceholder') }
         });
-        input.style.width = '100%';
-        input.style.marginBottom = '12px';
 
         // Подсказки: список markdown-файлов, фильтруется по вводу
         const suggestionsEl = modal.contentEl.createDiv({ cls: 'qa-import-suggestions' });
@@ -129,8 +127,6 @@ export class ImportModal extends Modal {
             cls: 'qa-modal-input',
             attr: { type: 'text', placeholder: t('import.folderPlaceholder') }
         });
-        input.style.width = '100%';
-        input.style.marginBottom = '12px';
 
         const suggestionsEl = modal.contentEl.createDiv({ cls: 'qa-import-suggestions' });
 
@@ -187,7 +183,6 @@ export class ImportModal extends Modal {
 
         const barEl = contentEl.createDiv({ cls: 'qa-import-progress-bar' });
         this.progressFillEl = barEl.createDiv({ cls: 'qa-import-progress-fill' });
-        this.progressFillEl.style.width = '0%';
 
         this.progressEl = barEl;
     }
@@ -200,7 +195,7 @@ export class ImportModal extends Modal {
     private updateProgress(done: number, total: number): void {
         if (!this.progressFillEl || !this.progressLabelEl) return;
         const percent = total > 0 ? Math.round((done / total) * 100) : 100;
-        this.progressFillEl.style.width = `${percent}%`;
+        this.progressFillEl.setCssStyles({ width: `${percent}%` });
         this.progressLabelEl.setText(`${done} / ${total}`);
     }
 

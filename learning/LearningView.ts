@@ -102,7 +102,6 @@ export class LearningView extends ItemView {
     // Центральная часть: неоновая полоска прогресса (растягивается)
     this.hudProgressBarTrackEl = hudEl.createDiv('qa-learning-hud-progressbar');
     this.hudProgressBarFillEl = this.hudProgressBarTrackEl.createDiv('qa-learning-hud-progressbar-fill');
-    this.hudProgressBarFillEl.style.width = '0%';
 
     // Проценты справа от полоски
     this.hudProgressPercentEl = hudEl.createDiv({ cls: 'qa-learning-hud-progress-percent', text: '0%' });
@@ -176,11 +175,15 @@ export class LearningView extends ItemView {
     this.ratingBarEl.toggleClass('qa-rating-acrylic', ui.acrylicBackground);
     this.ratingBarEl.toggleClass('qa-rating-monochrome', ui.colorScheme === 'monochrome');
     // Прозрачность фона панели (0–100%): применяется только при акриловом фоне
-    this.ratingBarEl.style.setProperty('--qa-rating-bg-opacity', String(ui.panelOpacity / 100));
+    this.ratingBarEl.setCssProps({
+      '--qa-rating-bg-opacity': String(ui.panelOpacity / 100)
+    });
 
     // Цвет неона таймера HUD
     const container = this.containerEl.children[1] as HTMLElement;
-    container.style.setProperty('--qa-timer-neon-color', ui.timerNeonColor ?? DEFAULT_UI_SETTINGS.timerNeonColor!);
+    container.setCssProps({
+      '--qa-timer-neon-color': ui.timerNeonColor ?? DEFAULT_UI_SETTINGS.timerNeonColor!
+    });
   }
 
   /**
@@ -674,8 +677,10 @@ export class LearningView extends ItemView {
         .slice(0, 2 + Math.floor(Math.random() * 2));
 
       const burstEl = fireworksEl.createDiv('qa-firework-burst');
-      burstEl.style.setProperty('--bx', `${burstX}px`);
-      burstEl.style.setProperty('--by', `${burstY}px`);
+      burstEl.setCssProps({
+        '--bx': `${burstX}px`,
+        '--by': `${burstY}px`
+      });
 
       const STAR_COUNT = 16 + Math.floor(Math.random() * 15); // 16–30 звёздочек
       for (let i = 0; i < STAR_COUNT; i++) {
@@ -683,16 +688,20 @@ export class LearningView extends ItemView {
         // Разлёт из точки взрыва в случайную сторону
         const angle = Math.random() * Math.PI * 2;
         const distance = 60 + Math.random() * 140;
-        star.style.setProperty('--fx', `${Math.round(Math.cos(angle) * distance)}px`);
-        star.style.setProperty('--fy', `${Math.round(Math.sin(angle) * distance)}px`);
-        star.style.setProperty('--star-color', burstColors[i % burstColors.length]);
+        star.setCssProps({
+          '--fx': `${Math.round(Math.cos(angle) * distance)}px`,
+          '--fy': `${Math.round(Math.sin(angle) * distance)}px`,
+          '--star-color': burstColors[i % burstColors.length]
+        });
         // Случайная форма: круглая или звёздчатая (clip-path)
         star.classList.add(Math.random() < 0.5 ? 'qa-firework-star--circle' : 'qa-firework-star--spark');
         // Общая задержка = задержка взрыва + разброс внутри взрыва
         const delay = burstDelay + Math.random() * 0.2;
         const duration = 1.6 + Math.random() * 1.2; // 1.6–2.8s разлёта
-        star.style.animationDelay = `${delay.toFixed(2)}s`;
-        star.style.animationDuration = `${duration.toFixed(2)}s`;
+        star.setCssStyles({
+          animationDelay: `${delay.toFixed(2)}s`,
+          animationDuration: `${duration.toFixed(2)}s`
+        });
         maxEndTime = Math.max(maxEndTime, (delay + duration) * 1000);
       }
     }
@@ -720,7 +729,7 @@ export class LearningView extends ItemView {
    * Устанавливает заполнение неоновой полоски прогресса и проценты (0–100%).
    */
   private setProgress(percent: number): void {
-    this.hudProgressBarFillEl.style.width = `${percent}%`;
+    this.hudProgressBarFillEl.setCssStyles({ width: `${percent}%` });
     this.hudProgressPercentEl.setText(`${percent}%`);
   }
 

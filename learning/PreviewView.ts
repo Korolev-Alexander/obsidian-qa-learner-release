@@ -190,7 +190,7 @@ export class PreviewView extends ItemView {
     }
 
     const card = this.cards[this.currentIndex];
-    container.style.setProperty('--qa-preview-neon-color', this.getNeonColor());
+    container.setCssProps({ '--qa-preview-neon-color': this.getNeonColor() });
 
     // Скроллящееся тело: sticky-панель + вопрос + ответ
     const bodyEl = container.createDiv({ cls: 'qa-preview-body' });

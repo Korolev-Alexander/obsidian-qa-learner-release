@@ -21,7 +21,7 @@ export default class QAndALearnerSettingsTab extends PluginSettingTab {
 
     // Заголовок с иконкой «?» справа — открывает пользовательскую справку (USER_README.md)
     const headerEl = containerEl.createDiv({ cls: 'qa-settings-header' });
-    headerEl.createEl('h2', { text: t('settings.title') });
+    new Setting(headerEl).setName(t('settings.title')).setHeading();
     const helpIcon = headerEl.createDiv({
       cls: 'qa-settings-help-icon',
       attr: { 'aria-label': t('settings.help'), role: 'button', tabindex: '0' }
@@ -104,7 +104,7 @@ export default class QAndALearnerSettingsTab extends PluginSettingTab {
     // ========================================================================
     // Learning UI (внешний вид режима обучения)
     // ========================================================================
-    containerEl.createEl('h3', { text: t('settings.learningMode') });
+    new Setting(containerEl).setName(t('settings.learningMode')).setHeading();
 
     const ui = this.plugin.settings.learningUi ?? {
       acrylicBackground: false,
@@ -407,7 +407,7 @@ export default class QAndALearnerSettingsTab extends PluginSettingTab {
     // ========================================================================
     // Неоновое свечение диаграмм статистики
     // ========================================================================
-    containerEl.createEl('h3', { text: t('settings.chartGlow') });
+    new Setting(containerEl).setName(t('settings.chartGlow')).setHeading();
 
     new Setting(containerEl)
       .setName(t('settings.glowIntensity.name'))
@@ -478,7 +478,7 @@ export default class QAndALearnerSettingsTab extends PluginSettingTab {
     // ========================================================================
     // Existing Collections
     // ========================================================================
-    containerEl.createEl('h3', { text: t('settings.existingCollections') });
+    new Setting(containerEl).setName(t('settings.existingCollections')).setHeading();
 
     this.renderCollectionsList(containerEl);
 
@@ -654,7 +654,7 @@ export default class QAndALearnerSettingsTab extends PluginSettingTab {
   onCollectionDelete(collectionId: string, collectionName: string, folderPath: string) {
     const modal = new Modal(this.app);
     
-    modal.contentEl.createEl('h2', { text: t('settings.deleteModal.title') });
+    new Setting(modal.contentEl).setName(t('settings.deleteModal.title')).setHeading();
     modal.contentEl.createEl('p', {
       text: t('settings.deleteModal.confirm', { name: collectionName })
     });

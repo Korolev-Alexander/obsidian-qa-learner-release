@@ -176,11 +176,7 @@ export class GlobalStatisticsModal extends Modal {
         const toggle = container.createDiv({ cls: 'qa-scope-toggle' });
 
         const neonColor = this.getScopeToggleNeonColor();
-        if (neonColor) {
-            toggle.style.setProperty('--qa-scope-neon-color', neonColor);
-        } else {
-            toggle.style.removeProperty('--qa-scope-neon-color');
-        }
+        toggle.setCssProps({ '--qa-scope-neon-color': neonColor });
 
         const options: Array<{ id: StatsScope; label: string; disabled: boolean }> = [
             { id: 'current', label: t('stats.scope.current'), disabled: !activeCollection },
@@ -207,9 +203,7 @@ export class GlobalStatisticsModal extends Modal {
         if (this.statsScope === 'current' && scopeLabel) {
             const caption = container.createDiv({ cls: 'qa-scope-caption' });
             caption.setText(t('stats.scope.caption', { name: scopeLabel }));
-            if (neonColor) {
-                caption.style.setProperty('--qa-scope-neon-color', neonColor);
-            }
+            caption.setCssProps({ '--qa-scope-neon-color': neonColor });
         }
     }
 
@@ -319,11 +313,7 @@ export class GlobalStatisticsModal extends Modal {
         // Цвет неона из настроек передаётся в CSS через переменную:
         // если не задан, стили используют fallback var(--interactive-accent)
         const neonColor = this.getGoalNeonColor();
-        if (neonColor) {
-            goalCard.style.setProperty('--qa-goal-neon-color', neonColor);
-        } else {
-            goalCard.style.removeProperty('--qa-goal-neon-color');
-        }
+        goalCard.setCssProps({ '--qa-goal-neon-color': neonColor });
 
         goalCard.createDiv({ cls: 'qa-goal-label', text: t('stats.goal.label') });
         const circleContainer = goalCard.createDiv({ cls: 'qa-goal-circle-container' });
@@ -443,7 +433,6 @@ export class GlobalStatisticsModal extends Modal {
         // Пояснение к графику
         const chartNote = container.createDiv('qa-chart-note');
         chartNote.setText(t('stats.chartNote'));
-        chartNote.style.cssText = 'font-size: 11px; color: var(--text-muted); margin-top: 4px; text-align: center;';
     }
 
     /**
@@ -462,7 +451,6 @@ export class GlobalStatisticsModal extends Modal {
         // Пояснение к детальной статистике
         const statsNote = container.createDiv('qa-stats-note');
         statsNote.setText(t('stats.detailedNote'));
-        statsNote.style.cssText = 'font-size: 11px; color: var(--text-muted); margin-bottom: 12px;';
         
         const listContainer = container.createDiv({ cls: 'qa-detail-list' });
         
@@ -504,7 +492,7 @@ export class GlobalStatisticsModal extends Modal {
         legendItems.forEach(item => {
             const entry = legend.createDiv({ cls: 'qa-status-legend-item' });
             const colorDot = entry.createDiv({ cls: 'qa-status-legend-color' });
-            colorDot.style.backgroundColor = STATUS_COLORS[item.key];
+            colorDot.setCssStyles({ backgroundColor: STATUS_COLORS[item.key] });
             entry.createSpan({ text: `${statusLabels[item.key]}: ${item.count}` });
         });
     }
@@ -787,7 +775,7 @@ export class GlobalStatisticsModal extends Modal {
         const maxBarWidth = isAllTime ? 48 : Infinity;
 
         // Применяем отступ сверху к контейнеру графика (место под цифры над столбцами)
-        graphContainer.style.paddingTop = `${topPadding}px`;
+        graphContainer.setCssStyles({ paddingTop: `${topPadding}px` });
 
         // Сетка убрана по требованию
 
@@ -804,7 +792,7 @@ export class GlobalStatisticsModal extends Modal {
             const barWrapper = graphInner.createDiv({ cls: 'qa-bar-wrapper' });
             if (isAllTime) {
                 // Компактные столбцы в режиме «Всё время» (агрегация по месяцам)
-                barWrapper.style.maxWidth = `${maxBarWidth}px`;
+                barWrapper.setCssStyles({ maxWidth: `${maxBarWidth}px` });
             }
             
             // Массив сегментов снизу вверх (learned, reviewed, new)
@@ -829,10 +817,8 @@ export class GlobalStatisticsModal extends Modal {
             segments.forEach(seg => {
                 if (seg.value > 0) {
                     const h = Math.max(2, (seg.value / maxTotal) * maxHeight);
-                    barStack.createDiv({
-                        cls: seg.cls,
-                        attr: { style: `height: ${h}px;` }
-                    });
+                    const segment = barStack.createDiv({ cls: seg.cls });
+                    segment.setCssStyles({ height: `${h}px` });
                     // Центр сегмента относительно низа стека
                     segmentPositions.push({ seg, bottomPx: bottomAccum + h / 2 });
                     bottomAccum += h;
@@ -848,10 +834,10 @@ export class GlobalStatisticsModal extends Modal {
                 segmentPositions.forEach(({ seg, bottomPx }) => {
                     const sideLabel = barStack.createDiv({ cls: 'qa-bar-side-label' });
                     sideLabel.textContent = this.formatNumber(seg.value);
-                    sideLabel.style.top = `${maxHeight - bottomPx}px`;
-                    sideLabel.style.fontSize = `${labelFontSize}px`;
-                    sideLabel.style.left = '100%';
-                    sideLabel.style.marginLeft = '6px';
+                    sideLabel.setCssStyles({
+                        top: `${maxHeight - bottomPx}px`,
+                        fontSize: `${labelFontSize}px`
+                    });
                 });
             } else {
                 // Режимы 7 и 30 дней: цифры НАД столбцом. Якорь — НИЖНИЙ край
@@ -865,8 +851,10 @@ export class GlobalStatisticsModal extends Modal {
                 visibleSegments.forEach((seg, index) => {
                     const topLabel = barStack.createDiv({ cls: 'qa-bar-top-label' });
                     topLabel.textContent = this.formatNumber(seg.value);
-                    topLabel.style.top = `${columnTopOffset - (topGap + index * 14)}px`;
-                    topLabel.style.fontSize = `${labelFontSize}px`;
+                    topLabel.setCssStyles({
+                        top: `${columnTopOffset - (topGap + index * 14)}px`,
+                        fontSize: `${labelFontSize}px`
+                    });
                 });
             }
             

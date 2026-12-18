@@ -979,6 +979,8 @@
 
 /* Выпадающее меню управления коллекциями */
 .qa-collections-menu {
+  position: absolute;
+  z-index: 1000;
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border);
   border-radius: 6px;
@@ -1106,6 +1108,8 @@
 }
 
 .qa-modal-input {
+  width: 100%;
+  margin-bottom: 12px;
   padding: 6px 10px;
   border: 1px dashed var(--qa-line);
   border-radius: 4px;
@@ -3036,4 +3040,38 @@
 .qa-preview-answer-area pre,
 .qa-preview-answer-area .markdown-rendered pre {
   font-family: var(--font-monospace) !important;
+}
+
+/* Размеры элементов, которые раньше задавались инлайн-стилями. */
+.qa-question-input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.qa-add-question-btn {
+  margin-bottom: 15px;
+}
+
+.qa-questions-list {
+  min-height: 300px;
+}
+
+.qa-buffer-list {
+  min-height: 200px;
+}
+
+.qa-question-item.has-answer .qa-answer-info {
+  color: var(--text-accent);
+}
+
+.qa-question-item.no-answer .qa-answer-info {
+  color: var(--text-muted);
+}
+
+.qa-import-progress-fill {
+  width: 0%;
+}
+
+.qa-card-edit-input {
+  width: 100%;
 }

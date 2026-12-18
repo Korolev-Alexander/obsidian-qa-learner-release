@@ -191,7 +191,7 @@ export class CollectionView extends ItemView {
 
         // Цвет неона кнопок панели действий (fallback — акцентный цвет темы)
         const mainNeonColor = this.plugin.settings.learningUi?.mainButtonsNeonColor ?? 'var(--interactive-accent)';
-        actionsContainer.style.setProperty('--qa-main-neon-color', mainNeonColor);
+        actionsContainer.setCssProps({ '--qa-main-neon-color': mainNeonColor });
 
         // Кнопка "Статистика" — глобальная статистика обучения
         const statsBtn = actionsContainer.createEl('button', {
@@ -282,9 +282,6 @@ export class CollectionView extends ItemView {
 
         // Кнопка сохранения коллекции
         const saveBtn = container.createEl('button', { text: t('collection.saveCollection'), cls: 'mod-cta qa-save-btn qa-script-btn' });
-        saveBtn.style.marginBottom = '15px';
-        saveBtn.style.width = '100%';
-        saveBtn.style.padding = '10px';
         saveBtn.onclick = async () => {
             const col = this.plugin.dataManager.getActiveCollection();
             if (!col) return new Notice(t('collection.noActiveCollection'));
@@ -301,30 +298,27 @@ export class CollectionView extends ItemView {
         
         // Поле ввода вопроса
         this.questionInputEl = leftPane.createEl('textarea', {
+            cls: 'qa-question-input',
             attr: {
                 id: 'qa-question-input',
                 placeholder: t('collection.questionPlaceholder'),
                 rows: '4'
             }
         });
-        this.questionInputEl.style.width = '100%';
-        this.questionInputEl.style.marginBottom = '10px';
 
         // Кнопка добавления вопроса
         const addQuestionBtn = leftPane.createEl('button', {
             text: t('collection.addQuestion'),
-            cls: 'mod-cta qa-handwrite-btn qa-script-btn'
+            cls: 'mod-cta qa-handwrite-btn qa-script-btn qa-add-question-btn'
         });
-        addQuestionBtn.style.marginBottom = '15px';
         addQuestionBtn.addEventListener('click', () => this.addQuestionFromInput());
 
         // Список вопросов
         leftPane.createEl('h4', { text: t('collection.questions') });
         this.questionsListEl = leftPane.createDiv({
             attr: { id: 'qa-questions-list' },
-            cls: 'qa-list'
+            cls: 'qa-list qa-questions-list'
         });
-        this.questionsListEl.style.minHeight = '300px';
 
         // Drag-and-drop для сортировки вопросов
         this.questionsListEl.addEventListener('dragover', (e) => {
@@ -383,16 +377,13 @@ export class CollectionView extends ItemView {
             cls: 'qa-buffer-drop-zone',
             text: t('collection.dropFilesHere')
         });
-        bufferDropZone.style.minHeight = '80px';
-        bufferDropZone.style.marginBottom = '15px';
 
         // Список файлов в буфере
         rightPane.createEl('h4', { text: t('collection.filesInBuffer') });
         this.bufferListEl = rightPane.createDiv({ 
             attr: { id: 'qa-buffer-list' },
-            cls: 'qa-list'
+            cls: 'qa-list qa-buffer-list'
         });
-        this.bufferListEl.style.minHeight = '200px';
 
         // Кнопка привязки
         const attachBtn = rightPane.createEl('button', {
@@ -475,12 +466,10 @@ export class CollectionView extends ItemView {
                 item.classList.add('dragging');
                 e.dataTransfer!.effectAllowed = 'move';
                 e.dataTransfer!.setData('text/plain', card.id);
-                setTimeout(() => item.style.opacity = '0.4', 0);
             });
             
             item.addEventListener('dragend', () => {
                 item.classList.remove('dragging');
-                item.style.opacity = '1';
             });
 
             // Иконка перетаскивания для сортировки вопросов
@@ -496,11 +485,9 @@ export class CollectionView extends ItemView {
             if (hasAnswer) {
                 answerInfo.textContent = card.answerNotePath.split('/').pop() ?? '';
                 answerInfo.title = t('collection.answerPrefix') + card.answerNotePath;
-                answerInfo.style.color = 'var(--text-accent)';
             } else {
                 answerInfo.textContent = '[...]';
                 answerInfo.title = t('collection.awaitingAnswer');
-                answerInfo.style.color = 'var(--text-muted)';
             }
 
             // Кнопка редактирования
@@ -1084,10 +1071,10 @@ export class CollectionView extends ItemView {
         // Позиционирование под кнопкой
         const rect = anchor.getBoundingClientRect();
         const containerRect = this.containerEl.getBoundingClientRect();
-        menu.style.position = 'absolute';
-        menu.style.top = `${rect.bottom - containerRect.top + 4}px`;
-        menu.style.left = `${rect.left - containerRect.left}px`;
-        menu.style.zIndex = '1000';
+        menu.setCssStyles({
+            top: `${rect.bottom - containerRect.top + 4}px`,
+            left: `${rect.left - containerRect.left}px`
+        });
 
         // Закрытие при клике вне меню
         const closeOnOutsideClick = (e: MouseEvent) => {
@@ -1116,8 +1103,6 @@ export class CollectionView extends ItemView {
             cls: 'qa-modal-input',
             attr: { type: 'text', placeholder: t('collection.createModal.placeholder') }
         });
-        input.style.width = '100%';
-        input.style.marginBottom = '12px';
 
         const buttonsEl = modal.contentEl.createDiv({ cls: 'qa-modal-buttons' });
 
@@ -1173,8 +1158,6 @@ export class CollectionView extends ItemView {
             cls: 'qa-modal-input',
             attr: { type: 'text', value: collection.name }
         });
-        input.style.width = '100%';
-        input.style.marginBottom = '12px';
 
         const buttonsEl = modal.contentEl.createDiv({ cls: 'qa-modal-buttons' });
 
