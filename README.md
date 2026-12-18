@@ -127,7 +127,7 @@ npm install
 npm run dev      # watch build
 npm run build    # type-check + production build
 npm test         # Jest tests
-npm run deploy   # copy to the test vault configured in scripts/deploy.js
+npm run deploy   # copy to QA_LEARNER_TEST_VAULT
 npm run publish  # build release files and push them to the release repository
 ```
 
@@ -238,7 +238,7 @@ npm install
 npm run dev      # watch-сборка
 npm run build    # проверка типов + production-сборка
 npm test         # тесты Jest
-npm run deploy   # копирование в тестовое хранилище из scripts/deploy.js
+npm run deploy   # копирование в хранилище из QA_LEARNER_TEST_VAULT
 npm run publish  # сборка релизных файлов и push в релизный репозиторий
 ```
 

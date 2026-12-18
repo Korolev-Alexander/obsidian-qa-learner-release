@@ -1,0 +1,23 @@
+{
+  "name": "obsidian-qa-learner",
+  "version": "1.0.0",
+  "description": "Spaced repetition flashcards plugin for Obsidian.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "npx tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "deploy": "node scripts/deploy.js",
+    "publish": "node scripts/publish.js",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "jest": "^30.5.1",
+    "obsidian": "^1.12.3",
+    "ts-jest": "^29.4.12",
+    "tslib": "^2.7.0",
+    "typescript": "^5.5.0"
+  }
+}
