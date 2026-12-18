@@ -1,0 +1,3039 @@
+/* ============================================================================
+   Стили для плагина obsidian-plugin-Q&A Learner
+   ============================================================================ */
+
+/* Основной контейнер */
+.qa-learner-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+}
+
+/* Разделённый вид (две колонки) */
+.qa-split-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Панели (левая и правая) */
+.qa-pane {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--background-primary-alt);
+  overflow: hidden;
+}
+
+/* Специфичные стили для панели вопросов */
+.qa-questions-pane textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 8px;
+  color: var(--text-normal);
+  font-family: inherit;
+}
+
+/* Списки вопросов и ответов */
+.qa-questions-list,
+.qa-answers-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Элемент карточки в списке */
+.qa-card-item {
+  background: var(--background-secondary);
+  padding: 8px 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid var(--interactive-accent);
+  font-size: 0.9em;
+}
+
+/* Кнопка удаления */
+.qa-remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 1.1em;
+}
+
+.qa-remove-btn:hover {
+  color: var(--text-error);
+}
+
+/* Состояние перетаскивания над элементом */
+.qa-drag-over {
+  background: var(--background-modifier-hover) !important;
+  border: 2px dashed var(--interactive-accent) !important;
+}
+
+/* Подсказка для дропа */
+.qa-drop-hint {
+  font-size: 0.85em;
+  opacity: 0.7;
+  text-align: center;
+  padding: 16px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+/* Карточка обучения (центрированный контент) */
+.qa-learning-card {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2em;
+}
+
+/* ============================================================================
+   Стили для CollectionView — тема «перьевая ручка»
+   Тёплая бумага, тонкие чернильные обводки; весь текст — Consolas
+   ============================================================================ */
+
+/* Палитра темы: опирается на переменные Obsidian — работает в светлой и тёмной теме */
+.qa-learner-container,
+.view-content:has(.qa-collection-select-container) {
+  --qa-ink: var(--text-normal);
+  --qa-ink-soft: var(--text-muted);
+  --qa-paper: var(--background-primary);
+  --qa-paper-alt: var(--background-secondary);
+  --qa-line: var(--background-modifier-border);
+  --qa-accent-ink: var(--text-accent);
+  --qa-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Базовый шрифт секции: Consolas, без жирности */
+.qa-collection-select-container,
+.qa-collection-actions,
+.qa-save-btn,
+.qa-split-view,
+.qa-list,
+.qa-queue-info,
+.qa-instructions,
+.qa-stats-panel,
+.qa-collections-menu {
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+/* Акцентные кнопки — Consolas (рукописный Caveat убран) */
+.qa-save-btn,
+.qa-handwrite-btn,
+.qa-script-btn {
+  font-family: Consolas, monospace;
+  font-size: 1.25em;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+.qa-script-btn {
+  font-size: 1.2em;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   Эскизный стиль боксов (Escalodrow): «рваный» контур, штрихованные уголки
+   ============================================================================ */
+
+/* Пунктирный второй контур — как будто обведено от руки */
+.qa-pane::before,
+.qa-collection-select-container::before,
+.qa-active-collection::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px 8px 6px 10px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Штриховка в правом нижнем углу — отключена по запросу (двойные диагональные полоски)
+.qa-pane::after,
+.qa-collection-select-container::after,
+.qa-active-collection::after,
+.qa-buffer-drop-zone::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(135deg, transparent 46%, var(--qa-line) 46%, var(--qa-line) 52%, transparent 52%),
+    linear-gradient(135deg, transparent 62%, var(--qa-line) 62%, var(--qa-line) 68%, transparent 68%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+*/
+
+/* Выбор коллекции — эскизный бокс: поиск с автодополнением + кнопка "+" */
+.qa-collection-select-container {
+  position: relative;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: var(--qa-paper-alt);
+  border: 1px solid var(--qa-line);
+  border-radius: 2px 6px 4px 8px;
+  box-shadow:
+    0 0 0 1px rgba(44, 44, 44, 0.15),
+    0 2px 4px rgba(44, 44, 44, 0.04),
+    0 1px 8px rgba(44, 44, 44, 0.03);
+}
+
+.qa-select-label {
+  display: block;
+  font-size: 0.85em;
+  color: var(--qa-ink-soft);
+  margin-bottom: 4px;
+}
+
+/* Строка поиска: [ input ] [ + ] */
+.qa-collection-search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qa-collection-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  background: var(--qa-paper);
+  border: 1px dashed var(--qa-line);
+  border-radius: 6px;
+  color: var(--qa-ink);
+  font-family: Consolas, monospace;
+  font-size: 0.95em;
+}
+
+.qa-collection-search-input:focus {
+  outline: none;
+  border-color: var(--qa-accent-ink);
+}
+
+/* Выпадающий список подсказок */
+.qa-collection-suggestions {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  margin-top: 4px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.qa-collection-suggestions.visible {
+  display: block;
+}
+
+.qa-collection-suggestion {
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--qa-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qa-collection-suggestion:hover {
+  background: var(--qa-paper-alt);
+}
+
+.qa-collection-suggestion-active {
+  background: var(--qa-paper-alt);
+  color: var(--qa-accent-ink);
+}
+
+.qa-collection-suggestion-empty {
+  color: var(--qa-ink-soft);
+  font-style: italic;
+  cursor: default;
+}
+
+.qa-collection-suggestion-empty:hover {
+  background: none;
+}
+
+/* Панель действий рядом с названием коллекции */
+.qa-collection-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.qa-action-btn {
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 0.9em;
+  padding: 5px 12px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-line);
+  border-radius: 6px;
+  box-shadow: var(--qa-shadow);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qa-action-btn:hover {
+  background: var(--qa-paper-alt);
+  border-color: var(--qa-ink-soft);
+}
+
+.qa-action-btn.mod-cta {
+  border-style: solid;
+  color: var(--qa-accent-ink);
+}
+
+.qa-menu-btn {
+  min-width: 32px;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+/* ── Неоновые кнопки панели действий CollectionView ──
+   Цвет неона задается из CollectionView (--qa-main-neon-color);
+   fallback — акцентный цвет темы.
+   Иконка/текст — обычный цвет темы; неон — только рамка и свечение.
+   В обычном состоянии — тусклое свечение без рамки, при наведении —
+   яркий неон + рамка.
+   Селектор усилен до .qa-action-btn.qa-neon-btn + !important,
+   чтобы перебить фон/рамку базового .qa-action-btn и темы Obsidian. */
+.qa-action-btn.qa-neon-btn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  /* Тусклый неон в обычном состоянии: слабое внешнее свечение вместо
+     тени базового .qa-action-btn (раньше стояло none — свечение гасилось) */
+  box-shadow:
+    0 0 5px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 50%, transparent) !important;
+  color: var(--text-muted) !important;
+  transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+/* Тусклый неон на иконке в обычном состоянии */
+.qa-action-btn.qa-neon-btn .svg-icon {
+  color: var(--text-muted);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 55%, transparent));
+}
+
+.qa-action-btn.qa-neon-btn:hover {
+  background: color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 55%, transparent) !important;
+  color: var(--text-normal) !important;
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 20%, transparent) !important;
+}
+
+/* При наведении иконка подсвечивается неоном ярче */
+.qa-action-btn.qa-neon-btn:hover .svg-icon {
+  color: var(--text-normal);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 70%, transparent));
+}
+
+.qa-action-btn.qa-neon-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Заголовок настроек с кнопкой «?» (справка USER_README.md) ── */
+.qa-settings-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.qa-settings-header h2 {
+  margin: 0;
+}
+
+/* Кликабельная иконка «?» в правом верхнем углу заголовка настроек */
+.qa-settings-help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-left: auto;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.qa-settings-help-icon:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.qa-settings-help-icon .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Модалка пользовательской справки (USER_README.md) ── */
+.modal.qa-user-readme-modal .modal-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.qa-user-readme-modal .markdown-rendered {
+  font-size: 0.95em;
+}
+
+/* ── Модалка «Умное создание коллекции» (ImportModal) ──
+   Единый стиль плагина: Consolas, прозрачные кнопки без рамки,
+   неон при наведении — в цвете --qa-main-neon-color. */
+.qa-import-desc {
+  font-family: Consolas, monospace;
+  color: var(--text-faint);
+  margin-bottom: 16px;
+}
+
+/* Кнопки расположены вертикально, чтобы влезали в модалку */
+.qa-import-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.qa-import-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 12px;
+  font-family: Consolas, monospace;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.qa-import-btn:hover {
+  border-color: color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 55%, transparent);
+  background: color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 12%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 20%, transparent);
+}
+
+.qa-import-btn-title {
+  font-weight: bold;
+  color: var(--text-normal);
+}
+
+.qa-import-btn-desc {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Модалка импорта: контент может не влезать по высоте — даём скролл */
+.modal.qa-import-modal .modal-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Подсказки выбора заметки/папки во вложенных модалках */
+.qa-import-suggestions {
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+
+.qa-import-suggestion {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.9em;
+  color: var(--text-normal);
+}
+
+.qa-import-suggestion:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ── Неоновый прогресс-бар массового импорта (ImportModal) ──
+   Цвет неона — --qa-main-neon-color (fallback — акцентный цвет темы). */
+.qa-import-progress-label {
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: Consolas, monospace;
+  color: var(--text-muted);
+}
+
+.qa-import-progress-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--background-modifier-border);
+  /* Тусклый неон трека */
+  box-shadow: 0 0 4px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 20%, transparent);
+  overflow: hidden;
+}
+
+.qa-import-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--qa-main-neon-color, var(--interactive-accent));
+  /* Яркое неоновое свечение fill */
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 60%, transparent),
+    inset 0 0 4px color-mix(in srgb, var(--qa-main-neon-color, var(--interactive-accent)) 30%, transparent);
+  transition: width 0.2s ease;
+}
+
+/* ── Неоновая ribbon-иконка на боковой панели ──
+   Цвет неона задается из main.ts (--qa-ribbon-neon-color);
+   fallback — акцентный цвет темы. */
+.qa-ribbon-neon {
+  color: var(--qa-ribbon-neon-color, var(--interactive-accent));
+  transition: box-shadow 0.2s ease, color 0.2s ease;
+  /* Многослойное неоновое свечение иконки */
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--qa-ribbon-neon-color, var(--interactive-accent)) 35%, transparent),
+    inset 0 0 6px color-mix(in srgb, var(--qa-ribbon-neon-color, var(--interactive-accent)) 12%, transparent);
+  border-radius: 6px;
+}
+
+.qa-ribbon-neon:hover {
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--qa-ribbon-neon-color, var(--interactive-accent)) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--qa-ribbon-neon-color, var(--interactive-accent)) 20%, transparent);
+}
+
+.qa-ribbon-neon .svg-icon {
+  color: var(--qa-ribbon-neon-color, var(--interactive-accent));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--qa-ribbon-neon-color, var(--interactive-accent)) 60%, transparent));
+}
+
+/* Шапка с названием коллекции и кнопкой создания */
+.qa-collection-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 4px;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+.qa-create-collection-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+.qa-create-collection-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+/* Отображение активной коллекции: крупный центрированный заголовок, эскизный бокс */
+.qa-active-collection {
+  position: relative;
+  background: var(--qa-paper-alt);
+  color: var(--qa-ink);
+  padding: 12px 16px;
+  border: 1px solid var(--qa-line);
+  border-radius: 2px 6px 4px 8px;
+  margin: 0;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1.4em;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(44, 44, 44, 0.15),
+    0 2px 4px rgba(44, 44, 44, 0.04),
+    0 1px 8px rgba(44, 44, 44, 0.03);
+}
+
+/* Счётчик карточек под заголовком */
+.qa-card-count {
+  color: var(--qa-ink-soft);
+  font-family: Consolas, monospace;
+  font-size: 0.85em;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.qa-no-collection {
+  background: var(--qa-paper-alt);
+  color: var(--text-error);
+  padding: 8px 12px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Кнопка сохранения коллекции — Consolas */
+.qa-save-btn {
+  margin: 10px 0 15px;
+  width: 100%;
+  padding: 10px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-line);
+  border-radius: 6px;
+  box-shadow: var(--qa-shadow);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qa-save-btn:hover {
+  background: var(--qa-paper-alt);
+  border-color: var(--qa-ink-soft);
+}
+
+/* Панели (левая и правая) — эскизный бокс */
+.qa-pane {
+  position: relative;
+  border: 1px solid var(--qa-line);
+  border-radius: 2px 6px 4px 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--qa-paper);
+  box-shadow:
+    0 0 0 1px rgba(44, 44, 44, 0.15),
+    0 2px 4px rgba(44, 44, 44, 0.04),
+    0 1px 8px rgba(44, 44, 44, 0.03);
+  overflow: hidden;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+.qa-pane h3,
+.qa-pane h4 {
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  color: var(--qa-ink);
+  margin: 0;
+  /* Убираем подчёркивание/линию снизу, которые тема Obsidian добавляет заголовкам */
+  border-bottom: none;
+  text-decoration: none;
+}
+
+/* Поле ввода вопроса */
+.qa-questions-pane textarea,
+.qa-pane textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+  background: var(--qa-paper);
+  border: 1px dashed var(--qa-line);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--qa-ink);
+  font-family: Consolas, monospace;
+}
+
+/* Боксы-списки (вопросы, буфер) — эскизный бокс */
+.qa-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px 8px 6px 10px;
+  background: var(--qa-paper);
+  box-shadow:
+    0 1px 2px rgba(44, 44, 44, 0.04);
+  min-height: 100px;
+}
+
+/* Элемент вопроса */
+.qa-question-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  background: var(--qa-paper);
+  border: 1px solid var(--qa-line);
+  border-left: 3px solid var(--qa-accent-ink);
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  /* Тема Obsidian может стилизовать элементы списка как ссылки — снимаем подчёркивание */
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.qa-question-item.has-answer {
+  border-left-color: var(--color-green, #06d6a0);
+  background: var(--qa-paper);
+}
+
+/* Второстепенный элемент (без ответа) — «нарисованный» пунктир */
+.qa-question-item.no-answer {
+  border-style: dashed;
+  border-left-style: solid;
+  border-left-color: var(--color-orange, #d97706);
+  background: var(--qa-paper-alt);
+}
+
+.qa-question-item .qa-drag-handle,
+.qa-question-item .qa-edit-btn,
+.qa-question-item .qa-delete-btn {
+  cursor: pointer;
+  opacity: 0.7;
+  background: none;
+  border: none;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1em;
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: var(--qa-ink-soft);
+}
+
+.qa-question-item .qa-drag-handle:hover,
+.qa-question-item .qa-edit-btn:hover,
+.qa-question-item .qa-delete-btn:hover {
+  opacity: 1;
+  background: var(--qa-paper-alt);
+}
+
+.qa-question-item .qa-question-text {
+  flex: 1;
+  font-size: 0.95em;
+  word-break: break-word;
+}
+
+.qa-question-item .qa-answer-info {
+  font-size: 0.85em;
+  color: var(--qa-ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+/* Элемент буфера */
+.qa-buffer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  background: var(--qa-paper-alt);
+  border: 1px dashed var(--qa-line);
+  border-left: 3px solid var(--qa-accent-ink);
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  cursor: grab;
+  transition: background 0.2s ease;
+}
+
+.qa-buffer-item:active {
+  cursor: grabbing;
+}
+
+.qa-buffer-item.dragging {
+  opacity: 0.4;
+  background: var(--qa-paper);
+}
+
+.qa-buffer-item.drag-over {
+  background: var(--qa-paper);
+  border-left-color: var(--qa-accent-ink);
+}
+
+.qa-buffer-item .qa-buffer-drag-handle {
+  opacity: 0.6;
+  cursor: grab;
+  font-size: 1em;
+  color: var(--qa-ink-soft);
+}
+
+.qa-buffer-item:hover .qa-buffer-drag-handle {
+  opacity: 1;
+}
+
+.qa-buffer-item .qa-buffer-file-name {
+  flex: 1;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+.qa-buffer-item .qa-buffer-delete-btn {
+  cursor: pointer;
+  opacity: 0.6;
+  background: none;
+  border: none;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1em;
+  color: var(--qa-ink-soft);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.qa-buffer-item .qa-buffer-delete-btn:hover {
+  opacity: 1;
+  color: var(--text-error);
+  background: var(--qa-paper);
+}
+
+/* Зона перетаскивания буфера — «нарисованная» пунктирная рамка, эскизный бокс */
+.qa-buffer-drop-zone {
+  position: relative;
+  min-height: 80px;
+  border: 2px dashed var(--qa-line);
+  border-radius: 4px 8px 6px 10px;
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 15px;
+  color: var(--qa-ink-soft);
+  font-family: Consolas, monospace;
+  background: var(--qa-paper-alt);
+  box-shadow:
+    0 1px 2px rgba(44, 44, 44, 0.04);
+}
+
+.qa-buffer-drop-zone.dragover {
+  background: var(--qa-paper);
+  border-color: var(--qa-accent-ink);
+}
+
+/* Кнопка привязки */
+.qa-attach-btn {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-line);
+  border-radius: 6px;
+  box-shadow: var(--qa-shadow);
+  cursor: pointer;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qa-attach-btn:hover {
+  background: var(--qa-paper-alt);
+  border-color: var(--qa-ink-soft);
+}
+
+.qa-attach-btn:disabled {
+  background: var(--qa-paper-alt);
+  color: var(--qa-ink-soft);
+  cursor: not-allowed;
+}
+
+/* Drag-and-drop: сортировка вопросов */
+.qa-question-item[draggable="true"] {
+  cursor: grab;
+  user-select: none;
+}
+
+.qa-question-item[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.qa-question-item.dragging {
+  opacity: 0.4;
+  background: var(--qa-paper-alt);
+}
+
+.qa-drag-handle {
+  opacity: 0.5;
+  margin-right: 4px;
+  cursor: grab;
+  font-size: 0.9em;
+}
+
+.qa-question-item:hover .qa-drag-handle {
+  opacity: 1;
+}
+
+/* Информация о карточке */
+.qa-card-info {
+  font-size: 0.8em;
+  color: var(--qa-ink-soft);
+  margin-top: 2px;
+  font-family: Consolas, monospace;
+}
+
+/* Пустое сообщение */
+.qa-empty-message {
+  color: var(--qa-ink-soft);
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+  font-family: Consolas, monospace;
+}
+
+/* Редактирование вопроса inline */
+.qa-question-item input[type="text"] {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  font-family: Consolas, monospace;
+  font-size: 0.95em;
+}
+
+.qa-question-item input[type="text"]:focus {
+  outline: none;
+  border-color: var(--qa-accent-ink);
+}
+
+/* Кнопка помощи */
+.qa-help-btn {
+  background: none;
+  border: none;
+  color: var(--qa-ink-soft);
+  cursor: pointer;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1em;
+  margin-left: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.qa-help-btn:hover {
+  opacity: 1;
+  color: var(--qa-ink);
+}
+
+/* Tooltip с инструкциями */
+.qa-help-tooltip {
+  position: absolute;
+  background: var(--qa-paper);
+  border: 1px solid var(--qa-line);
+  border-radius: 6px;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 0.85em;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-width: 300px;
+}
+
+/* Заголовок буфера с кнопкой помощи */
+.qa-buffer-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Выпадающее меню управления коллекциями */
+.qa-collections-menu {
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  min-width: 220px;
+  padding: 4px;
+}
+
+.qa-menu-item {
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--qa-ink);
+}
+
+.qa-menu-item:hover {
+  background: var(--qa-paper-alt);
+}
+
+.qa-menu-item-active {
+  background: var(--qa-paper-alt);
+  color: var(--qa-accent-ink);
+}
+
+.qa-menu-item-disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.qa-menu-separator {
+  border-top: 1px dashed var(--qa-line);
+  margin: 4px 0;
+}
+
+/* ============================================================================
+   Модалки коллекций — эскизный стиль
+   ============================================================================ */
+
+/* Контейнер модалки: Consolas, обычный вес — наследуется всеми элементами внутри */
+.qa-modal-content {
+  padding: 4px;
+  font-family: Consolas, monospace;
+  font-weight: normal;
+}
+
+/* Заголовок модалки: Consolas, обычный вес */
+.qa-modal-content .qa-modal-title {
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1.3em;
+  color: var(--qa-ink);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--qa-line);
+}
+
+/* Поле ввода: пунктирная рамка, «бумажный» фон */
+.qa-modal-content .qa-modal-input {
+  padding: 8px 10px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px 8px 6px 10px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  font-family: Consolas, monospace;
+  box-shadow:
+    0 1px 2px rgba(44, 44, 44, 0.04),
+    inset 0 0 0 1px rgba(44, 44, 44, 0.05);
+}
+
+.qa-modal-content .qa-modal-input:focus {
+  outline: none;
+  border-color: var(--qa-accent-ink);
+}
+
+/* Кнопки модалки: одинаковый размер (flex: 1, одинаковые padding и font-size) */
+/* «Отмена» — Consolas, обычный вес */
+.qa-modal-content .qa-modal-btn-cancel {
+  font-family: Consolas, monospace;
+  font-weight: normal;
+  font-size: 1em;
+  flex: 1;
+  padding: 8px 16px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-line);
+  border-radius: 2px 6px 4px 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qa-modal-content .qa-modal-btn-cancel:hover {
+  background: var(--qa-paper-alt);
+  border-color: var(--qa-ink-soft);
+}
+
+/* Кнопка «Создать» — Consolas, обычный вес; размер идентичен «Отмене» */
+.qa-modal-content .qa-modal-btn-create {
+  font-family: Consolas, monospace;
+  font-size: 1em;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  flex: 1;
+  padding: 8px 16px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  border: 1px solid var(--qa-line);
+  border-radius: 6px 2px 8px 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.qa-modal-content .qa-modal-btn-create:hover {
+  background: var(--qa-paper-alt);
+  border-color: var(--qa-ink-soft);
+}
+
+/* Контейнер кнопок */
+.qa-modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.qa-modal-input {
+  padding: 6px 10px;
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px;
+  background: var(--qa-paper);
+  color: var(--qa-ink);
+  font-family: Consolas, monospace;
+}
+
+/* Предупреждающий текст в модальном окне */
+.qa-warning-text {
+  color: var(--text-error);
+  font-size: 0.9em;
+  padding: 8px;
+  background: var(--qa-paper-alt);
+  border: 1px dashed var(--qa-line);
+  border-radius: 4px;
+  margin: 10px 0;
+  font-family: Consolas, monospace;
+}
+
+/* Адаптация для узкой боковой панели */
+@media (max-width: 800px) {
+  .qa-split-view {
+    grid-template-columns: 1fr;
+  }
+
+  .qa-question-item,
+  .qa-buffer-item {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .qa-question-item .qa-answer-info,
+  .qa-buffer-item .qa-buffer-file-name {
+    max-width: 100%;
+    order: 3;
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
+/* ============================================================================
+   Стили для режима обучения (LearningView)
+   ============================================================================ */
+
+.qa-learning-view {
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.qa-learning-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.qa-learning-question {
+  font-size: 1.4em;
+  margin: 40px 0;
+  line-height: 1.5;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--background-modifier-border);
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.qa-learning-answer {
+  background: var(--background-secondary);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--background-modifier-border);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.qa-learning-answer .markdown-preview-view {
+  padding: 0;
+}
+
+.qa-learning-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.qa-learning-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.qa-btn-hard {
+  background: var(--background-modifier-error);
+  color: white;
+}
+
+.qa-btn-hard:hover {
+  background: var(--background-modifier-error-hover);
+}
+
+.qa-btn-good {
+  background: var(--background-modifier-warning);
+  color: var(--text-normal);
+}
+
+.qa-btn-good:hover {
+  background: var(--background-modifier-warning-hover);
+}
+
+.qa-btn-easy {
+  background: var(--background-modifier-success);
+  color: white;
+}
+
+.qa-btn-easy:hover {
+  background: var(--background-modifier-success-hover);
+}
+
+.qa-learning-progress {
+  color: var(--text-muted);
+  font-size: 0.9em;
+  margin-bottom: 20px;
+}
+
+.qa-learning-view button.mod-cta {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 1.1em;
+}
+
+/* Специфичные стили для кнопки "Показать ответ" */
+/* Исправление для кнопки "Показать ответ" */
+.qa-learning-view button.mod-cta,
+.qa-show-answer-btn {
+  padding: 12px 24px !important;
+  padding-bottom: 16px !important; /* Увеличиваем отступ снизу */
+  line-height: 1.6 !important; /* Увеличиваем межстрочный интервал */
+  min-height: auto !important; /* Убираем фиксированную высоту */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 20px auto !important;
+  width: auto !important;
+  min-width: 200px !important;
+}
+
+.qa-learning-view button.mod-warning {
+  margin-top: 20px;
+  align-self: flex-end;
+}
+
+/* ============================================================================
+   Стили для экрана завершения сессии (Session Summary)
+   ============================================================================ */
+
+.qa-session-summary {
+  position: relative;
+  text-align: center;
+  padding: 20px;
+}
+
+.qa-session-stats {
+  background: var(--background-secondary);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  text-align: left;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.qa-session-stats p {
+  margin: 10px 0;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qa-session-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.qa-session-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 1em;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qa-new-session-btn {
+  background: var(--interactive-accent);
+  color: white;
+}
+
+.qa-new-session-btn:hover {
+  background: var(--interactive-accent-hover);
+}
+
+.qa-close-btn {
+  background: var(--background-modifier-error);
+  color: white;
+}
+
+.qa-close-btn:hover {
+  background: var(--background-modifier-error-hover);
+}
+
+/* ============================================================================
+   Стили для модального окна глобальной статистики
+   ============================================================================ */
+
+/* Модальное окно статистики */
+.qa-stats-modal {
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Сетка карточек */
+.qa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.qa-stat-card {
+  background: var(--background-secondary);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--background-modifier-border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qa-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.qa-stat-card .value {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--text-accent);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.qa-stat-card .label {
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+/* График активности */
+.qa-activity-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 120px;
+  gap: 4px;
+  margin: 20px 0;
+  padding: 10px;
+  background: var(--background-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* Столбец графика */
+.qa-chart-bar {
+  flex: 1;
+  background: var(--interactive-accent);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.qa-chart-bar:hover {
+  background: var(--interactive-accent-hover);
+  opacity: 0.8;
+}
+
+/* Подпись под столбцом */
+.qa-chart-label {
+  font-size: 0.7em;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Тултип для столбца */
+.qa-chart-bar::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--background-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.qa-chart-bar:hover::after {
+  opacity: 1;
+}
+
+.qa-chart-caption {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 5px;
+}
+
+/* Список коллекций */
+.qa-collection-list {
+  margin: 15px 0;
+}
+
+.qa-collection-stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.qa-collection-stat-item:last-child {
+  border-bottom: none;
+}
+
+.qa-collection-stat-value {
+  color: var(--text-accent);
+  font-weight: 500;
+}
+
+/* Кнопка экспорта */
+.qa-export-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: var(--background-modifier-hover);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+  font-weight: normal;
+  transition: background 0.2s ease;
+}
+
+.qa-export-btn:hover {
+  background: var(--background-modifier-active-hover);
+}
+
+/* ============================================================================
+   Стили для нового дашборда в стиле Reword
+   ============================================================================ */
+
+/* Общий контейнер модального окна */
+.qa-stats-modal {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  padding: 20px;
+  border-radius: 0;
+  border: none;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Верхняя панель: Серии и Цель */
+.qa-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.qa-streak-card, .qa-goal-card {
+  background: var(--background-secondary);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+/* ============================================================================
+   Карточка «Цель на сегодня»: цвет неона берётся из переменной
+   --qa-goal-neon-color, которую GlobalStatisticsModal выставляет на карточке
+   из настроек (goalNeonColor). Если переменная не задана, везде используется
+   fallback var(--interactive-accent). Для полупрозрачных свечений применяется
+   color-mix (прозрачность цвета); при отсутствии поддержки color-mix
+   срабатывает базовый вариант с полным цветом (декларация выше).
+   ============================================================================ */
+
+/* Неоновая рамка и тень карточки цели */
+.qa-goal-card {
+  border: 1px solid var(--qa-goal-neon-color, var(--interactive-accent));
+  box-shadow:
+    0 0 12px var(--qa-goal-neon-color, var(--interactive-accent)),
+    inset 0 0 8px var(--qa-goal-neon-color, var(--interactive-accent));
+}
+
+/* Мягкие полупрозрачные свечения (если браузер поддерживает color-mix) */
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .qa-goal-card {
+    border-color: color-mix(in srgb, var(--qa-goal-neon-color, var(--interactive-accent)) 60%, transparent);
+    box-shadow:
+      0 0 12px color-mix(in srgb, var(--qa-goal-neon-color, var(--interactive-accent)) 35%, transparent),
+      inset 0 0 8px color-mix(in srgb, var(--qa-goal-neon-color, var(--interactive-accent)) 8%, transparent);
+  }
+}
+
+.qa-goal-card:hover {
+  border-color: var(--qa-goal-neon-color, var(--interactive-accent));
+  box-shadow:
+    0 0 18px var(--qa-goal-neon-color, var(--interactive-accent)),
+    inset 0 0 10px var(--qa-goal-neon-color, var(--interactive-accent));
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .qa-goal-card:hover {
+    box-shadow:
+      0 0 18px color-mix(in srgb, var(--qa-goal-neon-color, var(--interactive-accent)) 55%, transparent),
+      inset 0 0 10px color-mix(in srgb, var(--qa-goal-neon-color, var(--interactive-accent)) 12%, transparent);
+  }
+}
+
+.qa-streak-card:hover, .qa-goal-card:hover {
+  transform: translateY(-2px);
+}
+
+.qa-streak-label {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.qa-streak-value {
+  font-size: 2.5em;
+  font-weight: bold;
+  margin: 8px 0;
+  color: var(--text-normal);
+}
+
+.qa-streak-record {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.qa-goal-label {
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* Контейнер кругового индикатора цели: SVG по центру,
+   текст «0/10» позиционируется абсолютно относительно контейнера */
+.qa-goal-circle-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* SVG индикатор цели — фиксированный размер, чтобы абсолютное
+   позиционирование текста было стабильным */
+.qa-goal-circle-container svg {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 auto;
+}
+
+.qa-goal-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--text-normal);
+  /* Текст не перехватывает клики по индикатору */
+  pointer-events: none;
+  /* Своя ширина не влияет на центрирование внутри SVG */
+  white-space: nowrap;
+}
+
+/* Кнопка редактирования цели на сегодня */
+.qa-goal-edit-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.qa-goal-edit-btn:hover {
+  /* Неон кнопки редактирования — цветом карточки цели */
+  color: var(--qa-goal-neon-color, var(--interactive-accent));
+  filter: drop-shadow(0 0 4px var(--qa-goal-neon-color, var(--interactive-accent)));
+  background: var(--background-modifier-hover);
+}
+
+/* Встроенный редактор цели: input + кнопка сохранения */
+.qa-goal-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.qa-goal-input {
+  width: 80px;
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.5);
+  box-shadow: 0 0 8px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.35);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qa-goal-input:focus {
+  outline: none;
+  /* Неоновая рамка при фокусе */
+  border-color: var(--interactive-accent);
+  box-shadow:
+    0 0 12px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.6),
+    inset 0 0 6px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.15);
+}
+
+.qa-goal-save-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  cursor: pointer;
+  color: var(--interactive-accent);
+  background: transparent;
+  border: 1px solid rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.5);
+  transition: all 0.2s ease;
+}
+
+.qa-goal-save-btn:hover {
+  background: rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.1);
+  box-shadow: 0 0 8px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.4);
+}
+
+/* SVG Circle (круговой индикатор цели на сегодня) */
+.qa-goal-circle-container svg {
+  /* Неоновое свечение всего индикатора цветом из настроек */
+  filter: drop-shadow(0 0 5px var(--qa-goal-neon-color, var(--interactive-accent)));
+}
+
+.bg {
+  fill: none;
+  stroke: var(--background-modifier-border);
+  stroke-width: 3;
+}
+
+.fill {
+  fill: none;
+  /* Дуга прогресса светится цветом неона карточки цели */
+  stroke: var(--qa-goal-neon-color, var(--interactive-accent));
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+  /* Дополнительный акцент: свечение цветной дуги прогресса */
+  filter: drop-shadow(0 0 4px var(--qa-goal-neon-color, var(--interactive-accent)));
+}
+
+/* График с табами */
+.qa-graph-tabs {
+  display: flex;
+  background: var(--background-secondary);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 16px;
+  gap: 4px;
+}
+
+.qa-graph-tabs button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qa-graph-tabs button:hover {
+  background: var(--background-modifier-hover);
+}
+
+.qa-graph-tabs button.active {
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-weight: normal;
+}
+
+/* Обновленный контейнер графика с горизонтальным скроллом.
+   padding-top 40px — базовое место под цифры над столбцами; из TS
+   пересчитывается динамически (Math.max(40, maxLabelsCount * 14 + 8)).
+   overflow-y при overflow-x: auto браузер превращает в auto, поэтому
+   место отводим внутри контейнера, а не «наружу» */
+.qa-graph-container {
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 40px 10px 30px 10px;
+  margin-bottom: 24px;
+  background: var(--background-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--background-modifier-border);
+  min-height: 200px;
+  position: relative;
+}
+
+/* Скрываем скроллбар, но оставляем функциональность */
+.qa-graph-container::-webkit-scrollbar {
+  height: 4px;
+}
+.qa-graph-container::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+  border-radius: 2px;
+}
+.qa-graph-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Внутренний контейнер для столбиков */
+.qa-graph-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: max-content;
+  height: 150px;
+  padding: 0 10px;
+}
+
+/* Обертка для стекового столбика.
+   position: relative — точка отсчёта для цифр (.qa-bar-top-label):
+   без неё цифры позиционируются относительно контейнера графика
+   и обрезаются его верхней границей */
+.qa-bar-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 24px;
+  flex: 0 0 auto;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+/* Стек сегментов: фиксированная высота (= maxHeight из TS, 120px).
+   Сегменты прижаты к низу, координаты цифр отсчитываются от стека,
+   поэтому не зависят от высоты подписи даты */
+.qa-bar-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  height: 120px;
+}
+
+/* Сегменты стековой диаграммы (неоновый стиль: градиент + свечение) */
+.qa-bar-segment {
+  width: 100%;
+  border-radius: 2px;
+  margin-bottom: 1px;
+  transition: opacity 0.2s, box-shadow 0.2s;
+}
+
+.qa-bar-new {
+  background: linear-gradient(180deg, #ff9db8, #e879a8);
+  border: 1px solid rgba(255, 157, 184, 0.7);
+  box-shadow:
+    0 0 8px rgba(232, 121, 168, 0.5),
+    inset 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.qa-bar-reviewed {
+  background: linear-gradient(180deg, #ffe28a, #f4d35e);
+  border: 1px solid rgba(255, 226, 138, 0.7);
+  box-shadow:
+    0 0 8px rgba(244, 211, 94, 0.5),
+    inset 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.qa-bar-learned {
+  background: linear-gradient(180deg, #7bd98a, #4caf50);
+  border: 1px solid rgba(123, 217, 138, 0.7);
+  box-shadow:
+    0 0 8px rgba(76, 175, 80, 0.5),
+    inset 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* Усиление неона при наведении на столбик */
+.qa-bar-wrapper:hover .qa-bar-new {
+  box-shadow:
+    0 0 14px rgba(232, 121, 168, 0.8),
+    inset 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.qa-bar-wrapper:hover .qa-bar-reviewed {
+  box-shadow:
+    0 0 14px rgba(244, 211, 94, 0.8),
+    inset 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.qa-bar-wrapper:hover .qa-bar-learned {
+  box-shadow:
+    0 0 14px rgba(76, 175, 80, 0.8),
+    inset 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.qa-bar-wrapper:hover .qa-bar-segment {
+  opacity: 0.8;
+}
+
+.qa-bar-label {
+  font-size: 0.65em;
+  color: var(--text-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Метки чисел на сегментах графика */
+/* Метки чисел на сегментах графика: основной цвет текста темы */
+.qa-bar-segment .qa-segment-label {
+  color: var(--text-normal) !important;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Цифра сегмента, вынесенная НАД столбцом (режимы 7 и 30 дней).
+   Якорь — НИЖНИЙ край цифры: translate(-50%, -100%) поднимает элемент
+   на её полную высоту, поэтому зазор от top (из TS) до верха столбца
+   виден целиком и глиф не «прилипает» к столбцу.
+   Цвет — основной текст темы; размер шрифта задаётся из TS (10/12px) */
+.qa-bar-top-label {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  line-height: 1;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--text-normal);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Цифра сегмента СБОКУ от столбца (режим «Всё время»): top из TS указывает
+   на центр сегмента (от верха стека), translateY(-50%) поднимает цифру
+   на пол-её высоты — центр цифры совпадает с центром сегмента.
+   Цвет — основной текст темы */
+.qa-bar-side-label {
+  position: absolute;
+  left: 100%;
+  margin-left: 6px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--text-normal);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Сетка на графике */
+.qa-graph-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--background-modifier-border);
+  pointer-events: none;
+}
+
+.qa-graph-grid-label {
+  position: absolute;
+  left: -30px;
+  font-size: 0.7em;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  background: var(--background-secondary);
+  padding: 0 4px;
+}
+
+/* Детальный список статистики */
+.qa-detail-list {
+  background: var(--background-secondary);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.qa-stat-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  position: relative;
+}
+
+.qa-stat-row:last-child {
+  border-bottom: none;
+}
+
+.qa-stat-value {
+  font-size: 1.4em;
+  font-weight: bold;
+  color: var(--text-normal);
+  min-width: 60px;
+}
+
+.qa-stat-label {
+  font-size: 0.95em;
+  color: var(--text-muted);
+  margin-left: 16px;
+  flex: 1;
+}
+
+/* Цветовые переменные (используются легендой и графиками) */
+:root {
+  --color-pink: #ff6b9d;
+  --color-yellow: #ffd166;
+  --color-green: #06d6a0;
+  --color-blue: #118ab2;
+  --color-white: #ffffff;
+}
+
+/* Компактный список коллекций */
+.qa-collection-list-compact {
+  background: var(--background-secondary);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.qa-collection-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.qa-collection-item:last-child {
+  border-bottom: none;
+}
+
+.qa-collection-name {
+  font-size: 0.95em;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.qa-collection-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.qa-collection-total {
+  font-size: 0.9em;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.qa-collection-due {
+  font-size: 0.9em;
+  color: var(--text-accent);
+  background: rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+/* Заголовки */
+.qa-stats-modal h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 1.8em;
+  color: var(--text-normal);
+  text-align: center;
+}
+
+.qa-stats-modal h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.2em;
+  color: var(--text-normal);
+}
+
+/* Легенда графика */
+.qa-graph-legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+.qa-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.qa-legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.qa-legend-new { background-color: #e879a8; }
+.qa-legend-reviewed { background-color: #f4d35e; }
+.qa-legend-learned { background-color: #4caf50; }
+
+/* Пояснения к графику и статистике */
+.qa-chart-note,
+.qa-stats-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+/* Легенда круговой диаграммы распределения статусов */
+.qa-status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    margin: 4px 0 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.qa-status-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Цветной маркер статуса: неоновое свечение того же цвета, что и сектор */
+.qa-status-legend-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    box-shadow: 0 0 6px currentColor;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .qa-stats-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .qa-graph-tabs {
+    flex-direction: column;
+  }
+  
+  .qa-graph-container {
+    height: 150px;
+  }
+}
+/* Графики статистики (canvas) */
+.qa-stats-chart {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+/* ============================================================================
+   Переключатель области статистики (Текущая коллекция / Все коллекции).
+   Цвет неона активной кнопки берётся из переменной --qa-scope-neon-color,
+   которую GlobalStatisticsModal выставляет на контейнере из настроек
+   (scopeToggleNeonColor). Fallback — var(--interactive-accent).
+
+   ВАЖНО: внешняя рамка и padding контейнера убраны. Они не могут смещать
+   текст ВНУТРИ кнопок (сдвигают обе кнопки одинаково), но создавали
+   «двойную рамку»: глаз сравнивает текст с краем внешней рамки, а кнопки
+   висят внутри с отступом — казалось, что текст не по центру блока.
+   Теперь кнопки занимают контейнер целиком, и текст центрируется
+   строго внутри каждой кнопки.
+   ============================================================================ */
+
+.qa-scope-toggle {
+  display: flex;
+  align-items: stretch;
+  background: var(--background-secondary);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  gap: 4px;
+}
+
+.qa-scope-toggle button {
+  flex: 1 1 0 !important;
+  min-width: 0;
+  /* Жёсткий сброс дефолтных стилей кнопок Obsidian (темы задают свои
+     margin/line-height/padding на button — перебиваем через !important,
+     чтобы геометрия кнопки не зависела от темы) */
+  margin: 0 !important;
+  height: 100% !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  /* Центрирование текста по вертикали и горизонтали внутри кнопки */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent;
+  /* Прозрачная рамка у всех кнопок: активная не «толстеет»,
+     когда получает видимую рамку, — текст не смещается */
+  border: 1px solid transparent;
+  padding: 8px 12px !important;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.9em;
+  line-height: normal !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.qa-scope-toggle button:hover:not(:disabled) {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.qa-scope-toggle button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Активная кнопка: неоновое свечение цветом из настроек */
+.qa-scope-toggle button.active {
+  background: var(--background-primary);
+  color: var(--qa-scope-neon-color, var(--interactive-accent));
+  font-weight: normal;
+  border-color: var(--qa-scope-neon-color, var(--interactive-accent));
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 0 8px var(--qa-scope-neon-color, var(--interactive-accent)),
+    inset 0 0 4px var(--qa-scope-neon-color, var(--interactive-accent));
+}
+
+/* Усиление неона при наведении на активную кнопку */
+.qa-scope-toggle button.active:hover:not(:disabled) {
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 0 14px var(--qa-scope-neon-color, var(--interactive-accent)),
+    inset 0 0 6px var(--qa-scope-neon-color, var(--interactive-accent));
+}
+
+/* Подпись активной коллекции под переключателем (неоновый акцент) */
+.qa-scope-caption {
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--qa-scope-neon-color, var(--interactive-accent));
+  text-shadow: 0 0 8px var(--qa-scope-neon-color, var(--interactive-accent));
+  margin-bottom: 16px;
+}
+
+/* ============================================================================
+   Кнопка очистки статистики
+   ============================================================================ */
+
+.qa-clear-stats-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: normal;
+  color: var(--text-error, #ff6b6b);
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  transition: all 0.2s ease;
+}
+
+.qa-clear-stats-btn:hover {
+  background: rgba(255, 107, 107, 0.08);
+  border-color: rgba(255, 107, 107, 0.9);
+  box-shadow:
+    0 0 10px rgba(255, 107, 107, 0.4),
+    inset 0 0 6px rgba(255, 107, 107, 0.15);
+}
+
+/* ============================================================================
+   Модальное окно подтверждения очистки статистики
+   ============================================================================ */
+
+.qa-clear-confirm-text {
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+.qa-clear-confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.qa-clear-confirm-btn {
+  box-shadow: 0 0 8px rgba(var(--background-modifier-error-rgb, 255, 107, 107), 0.35);
+}
+
+/* ============================================================================
+   Неоновые акценты для графиков статистики
+   ============================================================================ */
+
+/* Плавное появление canvas-графиков (opacity + transition) */
+.qa-stats-chart {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.qa-stats-chart.qa-chart-visible {
+  opacity: 1;
+}
+
+/* Неоновое свечение контейнера графика активности */
+.qa-graph-container {
+  box-shadow:
+    inset 0 0 12px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.05),
+    0 0 1px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.2);
+}
+
+/* Неоновая подсветка активной коллекции в списке */
+.qa-collection-item.active .qa-collection-name {
+  color: var(--interactive-accent);
+  text-shadow: 0 0 8px rgba(var(--interactive-accent-rgb, 77, 150, 255), 0.5);
+}
+
+.qa-collection-item.active {
+  border-left: 2px solid var(--interactive-accent);
+  padding-left: 10px;
+}
+
+/* Выпадающее меню управления коллекциями — см. секцию CollectionView (тема «перьевая ручка») */
+
+/* ============================================================================
+   Компактный LearningView: HUD (прогресс + таймер), вопрос сверху,
+   ответ на всю ширину, плавающие неоновые кнопки оценки
+   ============================================================================ */
+
+/* Контейнер: колонка, без внутреннего скролла — скроллит область ответа */
+.qa-learning-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── HUD: три части — [прогресс, выход, таймер] | [бар] | [кнопка-глаз] ──
+   Фиксированная высота, чтобы вопрос не наезжал */
+.qa-learning-hud {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.qa-learning-hud > * {
+  pointer-events: auto;
+}
+
+/* Левая часть: прогресс, выход, таймер — не сжимается */
+.qa-learning-hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.qa-learning-hud-progress {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Неоновая полоска прогресса: центр HUD, растягивается на всё свободное место.
+   Трек — тусклый неон на фоне */
+.qa-learning-hud-progressbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  margin: 0 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--background-modifier-border) 20%, transparent);
+  box-shadow:
+    0 0 4px color-mix(in srgb, var(--interactive-accent) 25%, transparent),
+    inset 0 0 3px color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  overflow: hidden;
+}
+
+/* Заполнение: акцентный цвет с усиленным неоновым свечением */
+.qa-learning-hud-progressbar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--interactive-accent) 80%, transparent),
+    0 0 16px color-mix(in srgb, var(--interactive-accent) 50%, transparent),
+    0 0 24px color-mix(in srgb, var(--interactive-accent) 30%, transparent),
+    inset 0 0 4px color-mix(in srgb, var(--interactive-accent) 40%, transparent);
+  transition: width 0.3s ease;
+}
+
+/* Проценты справа от полоски */
+.qa-learning-hud-progress-percent {
+  flex: 0 0 auto;
+  min-width: 36px;
+  font-family: Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Таймер сессии: неоновое свечение (цвет — из настроек плагина) */
+.qa-learning-hud-timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--qa-timer-neon-color, var(--interactive-accent));
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--qa-timer-neon-color, var(--interactive-accent)) 60%, transparent),
+    0 0 12px color-mix(in srgb, var(--qa-timer-neon-color, var(--interactive-accent)) 30%, transparent);
+}
+
+/* Кнопка выхода: неоновое свечение красного цвета */
+.qa-learning-close-btn {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #ff4444;
+  text-shadow:
+    0 0 6px rgba(255, 68, 68, 0.5),
+    0 0 12px rgba(255, 68, 68, 0.25);
+  transition: text-shadow 0.2s ease, background 0.2s ease;
+}
+
+.qa-learning-close-btn:hover {
+  background: rgba(255, 68, 68, 0.12);
+  text-shadow:
+    0 0 10px rgba(255, 68, 68, 0.8),
+    0 0 18px rgba(255, 68, 68, 0.4);
+}
+
+/* ── Вопрос: как заголовок заметки, чётко под HUD, без рамок и фона ── */
+.qa-learning-question-area {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Отступ сверху = высота HUD (top 10px + min-height 32px + запас) */
+  padding: 56px 24px 12px;
+  text-align: center;
+}
+
+.qa-learning-question {
+  font-family: Consolas, monospace;
+  font-weight: bold;
+  font-size: 1.5em;
+  line-height: 1.4;
+  color: var(--text-normal);
+  text-align: center;
+  max-width: 900px;
+  word-break: break-word;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.qa-learning-idle-text {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* ── Кнопка-глаз «Показать ответ»: правый край HUD, только иконка ──
+   Неон на акцентном цвете Obsidian, свечение через box-shadow */
+.qa-learning-toggle-answer-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--interactive-accent);
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--interactive-accent) 45%, transparent),
+    inset 0 0 4px color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.qa-learning-toggle-answer-btn:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--interactive-accent) 70%, transparent),
+    inset 0 0 6px color-mix(in srgb, var(--interactive-accent) 25%, transparent);
+}
+
+.qa-learning-toggle-answer-btn .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Кнопка полноэкранного режима: рядом с кнопкой-глазом, тот же неон ── */
+.qa-learning-fullscreen-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--interactive-accent);
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--interactive-accent) 45%, transparent),
+    inset 0 0 4px color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.qa-learning-fullscreen-btn:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--interactive-accent) 70%, transparent),
+    inset 0 0 6px color-mix(in srgb, var(--interactive-accent) 25%, transparent);
+}
+
+.qa-learning-fullscreen-btn .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Ответ: на всю ширину окна, скролл как у заметки ──
+   Стили контента не переопределяем — рендер MarkdownRenderer остаётся
+   «как в обычной заметке». Только геометрия контейнера, выравнивание
+   по левому краю и отступ снизу под фиксированные кнопки оценки. */
+.qa-learning-answer-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  padding: 16px 32px 120px;
+  text-align: left;
+}
+
+/* Текст ответа должен совпадать с обычной заметкой Obsidian:
+   именно --font-preferred-size использует .markdown-preview-view,
+   он учитывает глобальный размер текста и масштабирование. */
+.qa-learning-answer-area,
+.qa-learning-answer-area .markdown-rendered {
+  font-family: var(--font-text);
+  font-size: var(--font-preferred-size, var(--font-text-size, 16px));
+  line-height: var(--line-height-normal, 1.5);
+}
+
+/* Полноэкранный режим ответа (кнопка ⛶ рядом с глазом):
+   контент ограничен 800px по центру, как в PreviewView */
+.qa-learning-answer-area:not(.qa-learning-fullwidth) .markdown-rendered,
+.qa-learning-answer-area:not(.qa-learning-fullwidth) > * {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Полная ширина: контент растягивается на всё окно */
+.qa-learning-answer-area.qa-learning-fullwidth {
+  padding: 16px 32px 120px;
+}
+/*Убрал кнопку копирование блоков кода, цитат в режими обучения*/
+.qa-learning-answer-area .copy-code-button {
+  display: none !important;
+}
+
+/* ── Шрифты блоков кода и цитат в области ответа ──
+   Используем стандартные шрифтовые переменные Obsidian, чтобы
+   код и цитаты выглядели как в обычной заметке. */
+.qa-learning-answer-area code,
+.qa-learning-answer-area .cm-inline-code {
+  font-family: var(--font-monospace) !important;
+}
+.qa-learning-answer-area blockquote {
+  font-family: var(--font-text) !important;
+}
+.qa-learning-answer-area pre,
+.qa-learning-answer-area .markdown-rendered pre {
+  font-family: var(--font-monospace) !important;
+}
+
+/* ── Фиксированные кнопки оценки: внизу экрана, по центру, без фрейма ── */
+.qa-learning-rating-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  gap: 16px;
+  /* Прозрачность фона управляется настройкой (0–100%) */
+  --qa-rating-bg-opacity: 0;
+  background: transparent;
+}
+
+/* Акриловый фон (включается в настройках): размытый полупрозрачный слой */
+.qa-learning-rating-bar.qa-rating-acrylic {
+  background: color-mix(in srgb, var(--background-primary) calc(var(--qa-rating-bg-opacity) * 100%), transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Неоновые кнопки: тусклое свечение, цвет по качеству */
+.qa-neon-btn {
+  padding: 10px 26px;
+  border-radius: 10px;
+  font-family: Consolas, monospace;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  background: transparent;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.qa-neon-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Вспышка кнопки оценки при нажатии клавиши (визуальная обратная связь) ──
+   Класс qa-neon-flash добавляется на 180 мс из LearningView.flashRatingButton */
+.qa-neon-btn.qa-neon-flash.qa-neon-hard {
+  background: rgba(255, 68, 68, 0.25);
+  box-shadow:
+    0 0 16px rgba(255, 68, 68, 0.8),
+    inset 0 0 10px rgba(255, 68, 68, 0.35);
+}
+
+.qa-neon-btn.qa-neon-flash.qa-neon-good {
+  background: rgba(255, 170, 0, 0.25);
+  box-shadow:
+    0 0 16px rgba(255, 170, 0, 0.8),
+    inset 0 0 10px rgba(255, 170, 0, 0.35);
+}
+
+.qa-neon-btn.qa-neon-flash.qa-neon-easy {
+  background: rgba(68, 255, 68, 0.25);
+  box-shadow:
+    0 0 16px rgba(68, 255, 68, 0.8),
+    inset 0 0 10px rgba(68, 255, 68, 0.35);
+}
+
+/* Вспышка в монохромной схеме */
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-btn.qa-neon-flash {
+  background: rgba(180, 180, 180, 0.25);
+  box-shadow:
+    0 0 16px rgba(180, 180, 180, 0.7),
+    inset 0 0 10px rgba(180, 180, 180, 0.3);
+}
+
+/* Сложно — красный */
+.qa-neon-hard {
+  color: #ff4444;
+  border: 1px solid rgba(255, 68, 68, 0.55);
+  box-shadow:
+    0 0 6px rgba(255, 68, 68, 0.35),
+    inset 0 0 6px rgba(255, 68, 68, 0.12);
+}
+
+.qa-neon-hard:hover {
+  background: rgba(255, 68, 68, 0.12);
+  box-shadow:
+    0 0 12px rgba(255, 68, 68, 0.55),
+    inset 0 0 8px rgba(255, 68, 68, 0.2);
+}
+
+/* Нормально — жёлтый */
+.qa-neon-good {
+  color: #ffaa00;
+  border: 1px solid rgba(255, 170, 0, 0.55);
+  box-shadow:
+    0 0 6px rgba(255, 170, 0, 0.35),
+    inset 0 0 6px rgba(255, 170, 0, 0.12);
+}
+
+.qa-neon-good:hover {
+  background: rgba(255, 170, 0, 0.12);
+  box-shadow:
+    0 0 12px rgba(255, 170, 0, 0.55),
+    inset 0 0 8px rgba(255, 170, 0, 0.2);
+}
+
+/* Легко — зелёный */
+.qa-neon-easy {
+  color: #44ff44;
+  border: 1px solid rgba(68, 255, 68, 0.55);
+  box-shadow:
+    0 0 6px rgba(68, 255, 68, 0.35),
+    inset 0 0 6px rgba(68, 255, 68, 0.12);
+}
+
+.qa-neon-easy:hover {
+  background: rgba(68, 255, 68, 0.12);
+  box-shadow:
+    0 0 12px rgba(68, 255, 68, 0.55),
+    inset 0 0 8px rgba(68, 255, 68, 0.2);
+}
+
+/* ── Монохромная схема (настройка «Цветовая схема») ── */
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-hard {
+  color: var(--text-muted);
+  border-color: rgba(128, 128, 128, 0.55);
+  box-shadow:
+    0 0 6px rgba(128, 128, 128, 0.3),
+    inset 0 0 6px rgba(128, 128, 128, 0.1);
+}
+
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-hard:hover {
+  background: rgba(128, 128, 128, 0.12);
+  box-shadow:
+    0 0 12px rgba(128, 128, 128, 0.5),
+    inset 0 0 8px rgba(128, 128, 128, 0.18);
+}
+
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-good {
+  color: var(--text-normal);
+  border-color: rgba(180, 180, 180, 0.55);
+  box-shadow:
+    0 0 6px rgba(180, 180, 180, 0.3),
+    inset 0 0 6px rgba(180, 180, 180, 0.1);
+}
+
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-good:hover {
+  background: rgba(180, 180, 180, 0.12);
+  box-shadow:
+    0 0 12px rgba(180, 180, 180, 0.5),
+    inset 0 0 8px rgba(180, 180, 180, 0.18);
+}
+
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-easy {
+  color: var(--text-normal);
+  border-color: rgba(220, 220, 220, 0.55);
+  box-shadow:
+    0 0 6px rgba(220, 220, 220, 0.3),
+    inset 0 0 6px rgba(220, 220, 220, 0.1);
+}
+
+.qa-learning-rating-bar.qa-rating-monochrome .qa-neon-easy:hover {
+  background: rgba(220, 220, 220, 0.12);
+  box-shadow:
+    0 0 12px rgba(220, 220, 220, 0.5),
+    inset 0 0 8px rgba(220, 220, 220, 0.18);
+}
+
+/* ── Итоги сессии ── */
+.qa-session-summary {
+  position: relative;
+  text-align: center;
+  padding: 20px;
+}
+
+.qa-session-stats {
+  background: var(--background-secondary);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 500px;
+  text-align: left;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.qa-session-stats p {
+  margin: 10px 0;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qa-session-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* ── Сообщение о прогрессе до полного изучения ── */
+.qa-session-progress-msg {
+  margin: 24px auto 0;
+  max-width: 500px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 1.15em;
+  font-weight: 600;
+  text-align: center;
+  color: var(--interactive-accent);
+  background: var(--background-secondary);
+  border: 1px solid var(--interactive-accent);
+  box-shadow: 0 0 14px var(--background-modifier-active-hover);
+}
+
+/* ── Салют на экране итогов ──
+   Слой поверх контента (z-index), но не перекрывает текст:
+   pointer-events: none пропускает клики сквозь себя.
+   Взрывы могут накладываться друг на друга — каждый живёт
+   в своём абсолютно позиционированном контейнере. */
+.qa-fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Точка взрыва: смещение вокруг заголовка задается --bx/--by */
+.qa-firework-burst {
+  position: absolute;
+  left: calc(50% + var(--bx, 0px));
+  top: calc(35% + var(--by, 0px));
+  width: 0;
+  height: 0;
+}
+
+/* Базовая звёздочка: позиционируется в точке взрыва, разлетается
+   по переменным --fx/--fy. Неоновое свечение — drop-shadow + box-shadow. */
+.qa-firework-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--star-color, #ffd700);
+  clip-path: polygon(
+    50% 0%, 61% 39%, 100% 50%, 61% 61%,
+    50% 100%, 39% 61%, 0% 50%, 39% 39%
+  );
+  filter: drop-shadow(0 0 6px var(--star-color, #ffd700))
+    drop-shadow(0 0 12px var(--star-color, #ffd700));
+  box-shadow:
+    0 0 6px var(--star-color, #ffd700),
+    0 0 14px var(--star-color, #ffd700);
+  opacity: 0;
+  animation: qa-firework-burst 2.5s ease-out forwards;
+}
+
+/* Круглая форма */
+.qa-firework-star--circle {
+  clip-path: none;
+  border-radius: 50%;
+}
+
+/* Звёздчатая (4-конечная искра) форма */
+.qa-firework-star--spark {
+  clip-path: polygon(
+    50% 0%, 60% 40%, 100% 50%, 60% 60%,
+    50% 100%, 40% 60%, 0% 50%, 40% 40%
+  );
+}
+
+/* Разлёт из точки взрыва: смещение задается переменными --fx/--fy */
+@keyframes qa-firework-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px)))
+      scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   PreviewView: sticky-панель с неоновыми кнопками, вопрос, ответ
+   ============================================================================ */
+
+/* Цвет неона задается из PreviewView (--qa-preview-neon-color);
+   fallback — акцентный цвет темы. */
+.qa-preview-view {
+  --qa-preview-neon-color: var(--interactive-accent);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Скроллящееся тело: панель + вопрос + ответ */
+.qa-preview-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ── Фиксированная верхняя панель: [←] [👁] [→] [⛶] ──
+   Не смещается при скролле ответа (sticky + z-index). */
+.qa-preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Прогресс «3 / 10» в центре панели */
+.qa-preview-progress {
+  flex: 1;
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+
+/* ── Неоновые кнопки панели: свечение как у кнопок оценки LearningView ── */
+.qa-preview-neon-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--qa-preview-neon-color) 55%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--qa-preview-neon-color);
+  transition: transform 0.1s ease, box-shadow 0.2s ease, background 0.2s ease;
+  /* Многослойное неоновое свечение (внешнее + внутреннее) */
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--qa-preview-neon-color) 35%, transparent),
+    inset 0 0 6px color-mix(in srgb, var(--qa-preview-neon-color) 12%, transparent);
+}
+
+.qa-preview-neon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--qa-preview-neon-color) 12%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--qa-preview-neon-color) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--qa-preview-neon-color) 20%, transparent);
+}
+
+.qa-preview-neon-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.qa-preview-neon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+.qa-preview-neon-btn .svg-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Вопрос ── */
+.qa-preview-question {
+  max-width: 800px;
+  margin: 16px auto 8px;
+  padding: 0 16px;
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: calc(var(--font-preferred-size, var(--font-text-size, 16px)) * 1.35);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-normal);
+}
+
+/* Подпись «Вопрос:» — небольшой приглушённый ярлык, а сам вопрос —
+   крупный заголовок, размер которого следует за размером текста Obsidian. */
+.qa-preview-question strong {
+  display: block;
+  font-size: 0.62em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* ── Ответ: как обычная заметка, обычная ширина, скроллится вместе с телом ── */
+.qa-preview-answer-area {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: var(--font-preferred-size, var(--font-text-size, 16px));
+  line-height: var(--line-height-normal, 1.5);
+}
+
+.qa-preview-answer-area .markdown-rendered {
+  font-family: var(--font-text);
+  font-size: var(--font-preferred-size, var(--font-text-size, 16px));
+  line-height: var(--line-height-normal, 1.5);
+}
+
+/* Полноэкранный режим (кнопка ⛶): ответ на всю ширину окна */
+.qa-preview-answer-area.qa-preview-fullwidth {
+  max-width: 100%;
+}
+
+/* Убрал кнопку копирования блоков кода, цитат в режиме просмотра */
+.qa-preview-answer-area .copy-code-button {
+  display: none !important;
+}
+
+/* ── Шрифты блоков кода и цитат в режиме просмотра ──
+   Используем стандартные шрифтовые переменные Obsidian, чтобы
+   код и цитаты выглядели как в обычной заметке. */
+.qa-preview-answer-area code,
+.qa-preview-answer-area .cm-inline-code {
+  font-family: var(--font-monospace) !important;
+}
+.qa-preview-answer-area blockquote {
+  font-family: var(--font-text) !important;
+}
+.qa-preview-answer-area pre,
+.qa-preview-answer-area .markdown-rendered pre {
+  font-family: var(--font-monospace) !important;
+}
