@@ -8,7 +8,7 @@
 - **Platform:** desktop and mobile Obsidian
 - **Interface languages:** English and Russian
 - **License:** [MIT](LICENSE)
-- **Version:** 1.0.0
+- **Version:** 1.0.1
 
 ## Screenshots
 
